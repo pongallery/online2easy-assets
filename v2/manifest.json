@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "release": "9.2.0",
+  "modules": {
+    "video": "js/video.js",
+    "calculator": "js/calculator.js",
+    "exif": "js/exif.js",
+    "catalog": "js/catalog.js"
+  }
+}
