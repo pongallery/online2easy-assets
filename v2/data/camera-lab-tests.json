@@ -36,6 +36,105 @@
         "coverage": 100
       },
       "specSource": "https://www.sony.com/electronics/support/e-mount-body/ilce-6000/specifications"
+    },
+    "Canon EOS 550D": {
+      "lab": {
+        "overall": 66,
+        "color": 22.1,
+        "dr": 11.5,
+        "iso": 784
+      },
+      "source": "https://www.dxomark.com/Cameras/Canon/EOS-550D",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
+    },
+    "Canon EOS 60D": {
+      "lab": {
+        "overall": 66,
+        "color": 22.2,
+        "dr": 11.5,
+        "iso": 813
+      },
+      "source": "https://www.dxomark.com/cameras/brand-canon-hasselblad",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
+    },
+    "Canon EOS 70D": {
+      "lab": {
+        "overall": 68,
+        "color": 22.5,
+        "dr": 11.6,
+        "iso": 926
+      },
+      "source": "https://www.dxomark.com/cameras/brand-canon-hasselblad",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
+    },
+    "Canon EOS 5D Mark III": {
+      "lab": {
+        "overall": 81,
+        "color": 24.0,
+        "dr": 11.7,
+        "iso": 2293
+      },
+      "source": "https://www.dxomark.com/cameras/dxomark-score/",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
+    },
+    "Nikon D3300": {
+      "lab": {
+        "overall": 82,
+        "color": 24.3,
+        "dr": 12.8,
+        "iso": 1385
+      },
+      "source": "https://www.dxomark.com/cameras/dynamic-range-comparison/",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
+    },
+    "Nikon D7000": {
+      "lab": {
+        "overall": 80,
+        "color": 23.5,
+        "dr": 13.9,
+        "iso": 1167
+      },
+      "source": "https://www.dxomark.com/Cameras/Nikon/D7000",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
+    },
+    "Nikon D700": {
+      "lab": {
+        "overall": 80,
+        "color": 23.5,
+        "dr": 12.2,
+        "iso": 2303
+      },
+      "source": "https://www.dxomark.com/cameras/dynamic-range-comparison/",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
+    },
+    "Pentax K-5": {
+      "lab": {
+        "overall": 82,
+        "color": 23.7,
+        "dr": 14.1,
+        "iso": 1162
+      },
+      "source": "https://www.dxomark.com/cameras/dxomark-score/",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
+    },
+    "Sony A6600": {
+      "lab": {
+        "overall": 82,
+        "color": 23.8,
+        "dr": 13.4,
+        "iso": 1497
+      },
+      "source": "https://www.dxomark.com/cameras/dxomark-score/",
+      "spec": {},
+      "verification": "DXOMARK published sensor data"
     }
   }
 }
