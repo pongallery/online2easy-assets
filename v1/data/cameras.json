@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "cameras": [
+    {
+      "brand": "Canon",
+      "model": "EOS 1000D",
+      "year": 2008,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 10.1,
+      "mount": "Canon EF / EF-S"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 5D Mark III",
+      "year": 2012,
+      "type": "DSLR",
+      "sensor": "Full Frame",
+      "mp": 22.3,
+      "mount": "Canon EF"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 600D",
+      "year": 2011,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 18.0,
+      "mount": "Canon EF / EF-S"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 7D Mark II",
+      "year": 2014,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 20.2,
+      "mount": "Canon EF / EF-S"
+    },
+    {
+      "brand": "Nikon",
+      "model": "D3300",
+      "year": 2014,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 24.2,
+      "mount": "Nikon F"
+    },
+    {
+      "brand": "Nikon",
+      "model": "D90",
+      "year": 2008,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 12.3,
+      "mount": "Nikon F"
+    },
+    {
+      "brand": "Olympus",
+      "model": "E-1",
+      "year": 2003,
+      "type": "DSLR",
+      "sensor": "Four Thirds",
+      "mp": 5.0,
+      "mount": "Four Thirds"
+    },
+    {
+      "brand": "Olympus",
+      "model": "E-420",
+      "year": 2008,
+      "type": "DSLR",
+      "sensor": "Four Thirds",
+      "mp": 10.0,
+      "mount": "Four Thirds"
+    },
+    {
+      "brand": "Pentax",
+      "model": "K-5",
+      "year": 2010,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 16.3,
+      "mount": "Pentax K"
+    },
+    {
+      "brand": "Pentax",
+      "model": "K10D",
+      "year": 2006,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 10.2,
+      "mount": "Pentax K"
+    },
+    {
+      "brand": "Sony",
+      "model": "A6000",
+      "year": 2014,
+      "type": "Mirrorless",
+      "sensor": "APS-C",
+      "mp": 24.3,
+      "mount": "Sony E"
+    },
+    {
+      "brand": "Sony",
+      "model": "A6600",
+      "year": 2019,
+      "type": "Mirrorless",
+      "sensor": "APS-C",
+      "mp": 24.2,
+      "mount": "Sony E"
+    }
+  ]
+}
