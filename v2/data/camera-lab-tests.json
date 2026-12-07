@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "records": {
+    "Canon EOS 600D": {
+      "lab": {
+        "overall": 65,
+        "color": 22.1,
+        "dr": 11.5,
+        "iso": 793
+      },
+      "source": "https://www.dxomark.com/Cameras/Compare/Side-by-side/Canon-EOS-600D-versus-Sony-A6000___692_942",
+      "spec": {
+        "fps": 3.7,
+        "af": 9,
+        "isoMin": 100,
+        "isoMax": 6400,
+        "videoFps": 30,
+        "coverage": 95
+      },
+      "specSource": "https://ph.canon/en/support/6200098100"
+    },
+    "Sony A6000": {
+      "lab": {
+        "overall": 82,
+        "color": 24.1,
+        "dr": 13.1,
+        "iso": 1347
+      },
+      "source": "https://www.dxomark.com/Cameras/Compare/Side-by-side/Canon-EOS-600D-versus-Sony-A6000___692_942",
+      "spec": {
+        "fps": 11,
+        "af": 179,
+        "isoMin": 100,
+        "isoMax": 25600,
+        "videoFps": 60,
+        "coverage": 100
+      },
+      "specSource": "https://www.sony.com/electronics/support/e-mount-body/ilce-6000/specifications"
+    }
+  }
+}
