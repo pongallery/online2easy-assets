@@ -8,7 +8,53 @@
       "type": "DSLR",
       "sensor": "APS-C",
       "mp": 10.1,
-      "mount": "Canon EF / EF-S"
+      "mount": "Canon EF / EF-S",
+      "source": null,
+      "verification": "legacy"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 40D",
+      "year": 2007,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 10.1,
+      "mount": "Canon EF / EF-S",
+      "source": "https://global.canon/en/c-museum/product/dslr795.html",
+      "verification": "reference-linked"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 450D",
+      "year": 2008,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 12.2,
+      "mount": "Canon EF / EF-S",
+      "source": "https://global.canon/en/c-museum/product/dslr797.html",
+      "verification": "reference-linked"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 50D",
+      "year": 2008,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 15.1,
+      "mount": "Canon EF / EF-S",
+      "source": "https://global.canon/en/c-museum/product/dslr799.html",
+      "verification": "reference-linked"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 550D",
+      "year": 2010,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 18,
+      "mount": "Canon EF / EF-S",
+      "source": "https://global.canon/en/c-museum/product/dslr804.html",
+      "verification": "reference-linked"
     },
     {
       "brand": "Canon",
@@ -17,7 +63,9 @@
       "type": "DSLR",
       "sensor": "Full Frame",
       "mp": 22.3,
-      "mount": "Canon EF"
+      "mount": "Canon EF",
+      "source": null,
+      "verification": "legacy"
     },
     {
       "brand": "Canon",
@@ -26,7 +74,42 @@
       "type": "DSLR",
       "sensor": "APS-C",
       "mp": 18.0,
-      "mount": "Canon EF / EF-S"
+      "mount": "Canon EF / EF-S",
+      "source": null,
+      "verification": "legacy"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 60D",
+      "year": 2010,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 18,
+      "mount": "Canon EF / EF-S",
+      "source": "https://global.canon/en/c-museum/product/dslr805.html",
+      "verification": "reference-linked"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 700D",
+      "year": 2013,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 18,
+      "mount": "Canon EF / EF-S",
+      "source": "https://global.canon/en/c-museum/product/dslr814.html",
+      "verification": "reference-linked"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS 70D",
+      "year": 2013,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 20.2,
+      "mount": "Canon EF / EF-S",
+      "source": "https://global.canon/en/c-museum/product/dslr816.html",
+      "verification": "reference-linked"
     },
     {
       "brand": "Canon",
@@ -35,7 +118,20 @@
       "type": "DSLR",
       "sensor": "APS-C",
       "mp": 20.2,
-      "mount": "Canon EF / EF-S"
+      "mount": "Canon EF / EF-S",
+      "source": null,
+      "verification": "legacy"
+    },
+    {
+      "brand": "Nikon",
+      "model": "D300",
+      "year": 2007,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 12.3,
+      "mount": "Nikon F",
+      "source": "https://nij.nikon.com/products/lineup/slr/d300/spec.html",
+      "verification": "reference-linked"
     },
     {
       "brand": "Nikon",
@@ -44,7 +140,31 @@
       "type": "DSLR",
       "sensor": "APS-C",
       "mp": 24.2,
-      "mount": "Nikon F"
+      "mount": "Nikon F",
+      "source": null,
+      "verification": "legacy"
+    },
+    {
+      "brand": "Nikon",
+      "model": "D700",
+      "year": 2008,
+      "type": "DSLR",
+      "sensor": "Full Frame",
+      "mp": 12.1,
+      "mount": "Nikon F",
+      "source": "https://nij.nikon.com/products/lineup/slr/d700/spec.html",
+      "verification": "reference-linked"
+    },
+    {
+      "brand": "Nikon",
+      "model": "D7000",
+      "year": 2010,
+      "type": "DSLR",
+      "sensor": "APS-C",
+      "mp": 16.2,
+      "mount": "Nikon F",
+      "source": "https://nij.nikon.com/products/lineup/slr/d7000/spec.html",
+      "verification": "reference-linked"
     },
     {
       "brand": "Nikon",
@@ -53,7 +173,9 @@
       "type": "DSLR",
       "sensor": "APS-C",
       "mp": 12.3,
-      "mount": "Nikon F"
+      "mount": "Nikon F",
+      "source": null,
+      "verification": "legacy"
     },
     {
       "brand": "Olympus",
@@ -62,7 +184,31 @@
       "type": "DSLR",
       "sensor": "Four Thirds",
       "mp": 5.0,
-      "mount": "Four Thirds"
+      "mount": "Four Thirds",
+      "source": null,
+      "verification": "legacy"
+    },
+    {
+      "brand": "Olympus",
+      "model": "E-330",
+      "year": 2006,
+      "type": "DSLR",
+      "sensor": "Four Thirds",
+      "mp": 7.5,
+      "mount": "Four Thirds",
+      "source": "https://www.dpreview.com/reviews/6017565203/olympuse330/",
+      "verification": "reference-linked"
+    },
+    {
+      "brand": "Olympus",
+      "model": "E-410",
+      "year": 2007,
+      "type": "DSLR",
+      "sensor": "Four Thirds",
+      "mp": 10,
+      "mount": "Four Thirds",
+      "source": "https://www.dpreview.com/products/om-system-olympus/slrs/oly_e410/",
+      "verification": "reference-linked"
     },
     {
       "brand": "Olympus",
@@ -71,7 +217,31 @@
       "type": "DSLR",
       "sensor": "Four Thirds",
       "mp": 10.0,
-      "mount": "Four Thirds"
+      "mount": "Four Thirds",
+      "source": null,
+      "verification": "legacy"
+    },
+    {
+      "brand": "Olympus",
+      "model": "E-500",
+      "year": 2005,
+      "type": "DSLR",
+      "sensor": "Four Thirds",
+      "mp": 8,
+      "mount": "Four Thirds",
+      "source": "https://www.dpreview.com/articles/2719581936/olympuse500/",
+      "verification": "reference-linked"
+    },
+    {
+      "brand": "Olympus",
+      "model": "E-510",
+      "year": 2007,
+      "type": "DSLR",
+      "sensor": "Four Thirds",
+      "mp": 10,
+      "mount": "Four Thirds",
+      "source": "https://www.dpreview.com/reviews/6375553882/olympuse510/",
+      "verification": "reference-linked"
     },
     {
       "brand": "Pentax",
@@ -80,7 +250,9 @@
       "type": "DSLR",
       "sensor": "APS-C",
       "mp": 16.3,
-      "mount": "Pentax K"
+      "mount": "Pentax K",
+      "source": null,
+      "verification": "legacy"
     },
     {
       "brand": "Pentax",
@@ -89,7 +261,9 @@
       "type": "DSLR",
       "sensor": "APS-C",
       "mp": 10.2,
-      "mount": "Pentax K"
+      "mount": "Pentax K",
+      "source": null,
+      "verification": "legacy"
     },
     {
       "brand": "Sony",
@@ -98,7 +272,9 @@
       "type": "Mirrorless",
       "sensor": "APS-C",
       "mp": 24.3,
-      "mount": "Sony E"
+      "mount": "Sony E",
+      "source": null,
+      "verification": "legacy"
     },
     {
       "brand": "Sony",
@@ -107,7 +283,9 @@
       "type": "Mirrorless",
       "sensor": "APS-C",
       "mp": 24.2,
-      "mount": "Sony E"
+      "mount": "Sony E",
+      "source": null,
+      "verification": "legacy"
     }
   ]
 }

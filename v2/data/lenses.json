@@ -1,4 +1,140 @@
 {
   "schemaVersion": 1,
-  "lenses": []
+  "lenses": [
+    {
+      "brand": "Canon",
+      "model": "EF 40mm f/2.8 STM",
+      "mount": "Canon EF",
+      "focal": "40 mm",
+      "aperture": "f/2.8",
+      "source": "https://global.canon/en/c-museum/product/ef419.html",
+      "focus": "AF"
+    },
+    {
+      "brand": "Canon",
+      "model": "EF 50mm f/1.8",
+      "mount": "Canon EF",
+      "focal": "50 mm",
+      "aperture": "f/1.8",
+      "source": "https://global.canon/en/c-museum/product/ef259.html",
+      "focus": "AF"
+    },
+    {
+      "brand": "Canon",
+      "model": "EF 50mm f/1.8 II",
+      "mount": "Canon EF",
+      "focal": "50 mm",
+      "aperture": "f/1.8",
+      "source": "https://global.canon/en/c-museum/product/ef295.html",
+      "focus": "AF"
+    },
+    {
+      "brand": "Canon",
+      "model": "EF 50mm f/1.8 STM",
+      "mount": "Canon EF",
+      "focal": "50 mm",
+      "aperture": "f/1.8",
+      "source": "https://global.canon/en/c-museum/product/ef451.html",
+      "focus": "AF"
+    },
+    {
+      "brand": "Canon",
+      "model": "EF 85mm f/1.8 USM",
+      "mount": "Canon EF",
+      "focal": "85 mm",
+      "aperture": "f/1.8",
+      "source": "https://global.canon/en/c-museum/product/ef313.html",
+      "focus": "AF"
+    },
+    {
+      "brand": "Canon",
+      "model": "FD 28mm f/2.8 S.C.",
+      "mount": "Canon FD",
+      "focal": "28 mm",
+      "aperture": "f/2.8",
+      "source": "https://global.canon/en/c-museum/product/fd136.html",
+      "focus": "MF"
+    },
+    {
+      "brand": "Canon",
+      "model": "FD 50mm f/1.4",
+      "mount": "Canon FD",
+      "focal": "50 mm",
+      "aperture": "f/1.4",
+      "source": "https://global.canon/en/c-museum/product/fd149.html",
+      "focus": "MF"
+    },
+    {
+      "brand": "Canon",
+      "model": "FL 50mm f/1.4 II",
+      "mount": "Canon FL",
+      "focal": "50 mm",
+      "aperture": "f/1.4",
+      "source": "https://global.canon/en/c-museum/product/fl101.html",
+      "focus": "MF"
+    },
+    {
+      "brand": "Canon",
+      "model": "New FD 28mm f/2.8",
+      "mount": "Canon FD",
+      "focal": "28 mm",
+      "aperture": "f/2.8",
+      "source": "https://global.canon/en/c-museum/product/nfd203.html",
+      "focus": "MF"
+    },
+    {
+      "brand": "Canon",
+      "model": "New FD 50mm f/1.4",
+      "mount": "Canon FD",
+      "focal": "50 mm",
+      "aperture": "f/1.4",
+      "source": "https://global.canon/en/c-museum/product/nfd209.html",
+      "focus": "MF"
+    },
+    {
+      "brand": "Nikon",
+      "model": "AF-S DX NIKKOR 35mm f/1.8G",
+      "mount": "Nikon F (DX)",
+      "focal": "35 mm",
+      "aperture": "f/1.8",
+      "source": "https://www.nikonusa.com/lenses/dslr-lenses",
+      "focus": "AF"
+    },
+    {
+      "brand": "Nikon",
+      "model": "AF-S NIKKOR 50mm f/1.8G",
+      "mount": "Nikon F",
+      "focal": "50 mm",
+      "aperture": "f/1.8",
+      "source": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/how-to-choose-your-next-dslr-lens",
+      "focus": "AF"
+    },
+    {
+      "brand": "Nikon",
+      "model": "AF-S NIKKOR 85mm f/1.8G",
+      "mount": "Nikon F",
+      "focal": "85 mm",
+      "aperture": "f/1.8",
+      "source": "https://www.nikonusa.com/p/af-s-nikkor-85mm-f18g/2201/overview",
+      "focus": "AF"
+    },
+    {
+      "brand": "Tamron",
+      "model": "SP AF 28-75mm F/2.8 A09",
+      "mount": "หลายเมาท์ (ตรวจรุ่นย่อย)",
+      "focal": "28–75 mm",
+      "aperture": "f/2.8",
+      "source": "https://www.tamron.com/jp/consumer/lenses/data/af-lens/a09.html",
+      "focus": "AF"
+    },
+    {
+      "brand": "Tamron",
+      "model": "SP AF 90mm F/2.8 272E",
+      "mount": "หลายเมาท์ (ตรวจรุ่นย่อย)",
+      "focal": "90 mm",
+      "aperture": "f/2.8",
+      "source": "https://www.tamron.com/jp/consumer/lenses/data/af-lens/272e.html",
+      "focus": "AF"
+    }
+  ]
 }
