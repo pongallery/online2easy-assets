@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "mounts": [
+    {
+      "id": "ef",
+      "name": "Canon EF",
+      "ffd": 44
+    },
+    {
+      "id": "efs",
+      "name": "Canon EF-S",
+      "ffd": 44
+    },
+    {
+      "id": "fd",
+      "name": "Canon FD",
+      "ffd": 42
+    },
+    {
+      "id": "rf",
+      "name": "Canon RF",
+      "ffd": 20
+    },
+    {
+      "id": "efm",
+      "name": "Canon EF-M",
+      "ffd": 18
+    },
+    {
+      "id": "f",
+      "name": "Nikon F",
+      "ffd": 46.5
+    },
+    {
+      "id": "z",
+      "name": "Nikon Z",
+      "ffd": 16
+    },
+    {
+      "id": "e",
+      "name": "Sony E / FE",
+      "ffd": 18
+    },
+    {
+      "id": "a",
+      "name": "Sony A / Minolta AF",
+      "ffd": 44.5
+    },
+    {
+      "id": "om",
+      "name": "Olympus OM",
+      "ffd": 46
+    },
+    {
+      "id": "ft",
+      "name": "Four Thirds",
+      "ffd": 38.67
+    },
+    {
+      "id": "mft",
+      "name": "Micro Four Thirds",
+      "ffd": 19.25
+    },
+    {
+      "id": "k",
+      "name": "Pentax K",
+      "ffd": 45.46
+    },
+    {
+      "id": "m42",
+      "name": "M42 × 1",
+      "ffd": 45.46
+    },
+    {
+      "id": "x",
+      "name": "Fujifilm X",
+      "ffd": 17.7
+    },
+    {
+      "id": "cy",
+      "name": "Contax/Yashica",
+      "ffd": 45.5
+    },
+    {
+      "id": "md",
+      "name": "Minolta SR / MC / MD",
+      "ffd": 43.5
+    },
+    {
+      "id": "lm",
+      "name": "Leica M",
+      "ffd": 27.8
+    },
+    {
+      "id": "lr",
+      "name": "Leica R",
+      "ffd": 47
+    },
+    {
+      "id": "l",
+      "name": "L-Mount",
+      "ffd": 20
+    }
+  ],
+  "examples": [
+    {
+      "lens": "m42",
+      "body": "e",
+      "name": "NOVOFLEX M42 → Sony E",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "fd",
+      "body": "mft",
+      "name": "NOVOFLEX Canon FD → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "om",
+      "body": "mft",
+      "name": "NOVOFLEX OM → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "k",
+      "body": "mft",
+      "name": "NOVOFLEX Pentax K → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "f",
+      "body": "mft",
+      "name": "NOVOFLEX Nikon F → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "cy",
+      "body": "mft",
+      "name": "NOVOFLEX C/Y → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "md",
+      "body": "mft",
+      "name": "NOVOFLEX Minolta MD → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "lm",
+      "body": "mft",
+      "name": "NOVOFLEX Leica M → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "lr",
+      "body": "mft",
+      "name": "NOVOFLEX Leica R → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "m42",
+      "body": "mft",
+      "name": "NOVOFLEX M42 → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    },
+    {
+      "lens": "a",
+      "body": "mft",
+      "name": "NOVOFLEX Sony A → MFT",
+      "source": "https://www.novoflex.de/en/Adapters/Lens-Adapters/"
+    }
+  ]
+}
