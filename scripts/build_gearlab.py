@@ -27,7 +27,7 @@ lookup={name(x):x for x in C}; pairlinks=[]; seen=set()
 for a,b in config['cameraPairs']:
  assert a!=b and a in lookup and b in lookup; key=tuple(sorted((a,b))); assert key not in seen; seen.add(key)
  la,lb=lab.get(a,{}),lab.get(b,{}); va,vb=la.get('lab',{}),lb.get('lab',{}); assert all(isinstance(va.get(k),(int,float)) and isinstance(vb.get(k),(int,float)) for _,k in metrics), 'missing comparable data'; p='compare/'+slug(a)+'-vs-'+slug(b)+'.html'; rows=[['รายการ',e(a),e(b)]]+[[e(t),e(lookup[a].get(k)),e(lookup[b].get(k))] for t,k in fields['camera']]+[[e(t),e(va[k]),e(vb[k])] for t,k in metrics]; body=table(rows)+'<p>'+source(la.get('source'))+' · '+source(lb.get('source'))+'</p><p>คะแนนเซนเซอร์ไม่ใช่คะแนนรวมกล้อง ข้อมูลสเปกเดิมยังไม่ได้ตรวจสอบซ้ำทุกช่อง</p><p>'+link('models/camera/'+slug(a)+'.html',a)+' · '+link('models/camera/'+slug(b)+'.html',b)+'</p>'; page(p,a+' vs '+b,'เปรียบเทียบสเปกและผลทดสอบเซนเซอร์ '+a+' กับ '+b,body); urls.append(p); generated.append(p); pairlinks.append(link(p,a+' vs '+b))
-page('index.html','GearLab ฐานข้อมูลและเปรียบเทียบกล้อง เลนส์','คลังข้อมูลกล้อง เลนส์ และผลทดสอบ','<ul><li>'+link('cameras.html',f'กล้อง {len(C)} รุ่น')+'</li><li>'+link('lenses.html',f'เลนส์ {len(L)} รุ่น')+'</li><li>'+link('mounts.html','ตรวจสอบเมาท์และอะแดปเตอร์')+'</li></ul><h2>คู่เปรียบเทียบที่คัดเลือก</h2><ul>'+''.join('<li>'+x+'</li>' for x in pairlinks)+'</ul><p><a href="https://online2hobby.blogspot.com/#o2-catalog">เปรียบเทียบแบบโต้ตอบ</a> · '+link('manager.html','จัดการฐานข้อมูล')+' · <a href="https://online2hobby.blogspot.com/#o2-system">ตรวจสอบสถานะระบบ</a></p>'); urls+=['index.html','mounts.html']; ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns); tree=ET.Element('{'+ns+'}urlset');
+page('index.html','GearLab ฐานข้อมูลและเปรียบเทียบกล้อง เลนส์','คลังข้อมูลกล้อง เลนส์ และผลทดสอบ','<ul><li>'+link('cameras.html',f'กล้อง {len(C)} รุ่น')+'</li><li>'+link('lenses.html',f'เลนส์ {len(L)} รุ่น')+'</li><li>'+link('mounts.html','ตรวจสอบเมาท์และอะแดปเตอร์')+'</li><li>'+link('finder.html','Camera Finder — ค้นหากล้องตามงานถ่ายภาพ')+'</li></ul><h2>คู่เปรียบเทียบที่คัดเลือก</h2><ul>'+''.join('<li>'+x+'</li>' for x in pairlinks)+'</ul><p><a href="https://online2hobby.blogspot.com/#o2-catalog">เปรียบเทียบแบบโต้ตอบ</a> · '+link('manager.html','จัดการฐานข้อมูล')+' · <a href="https://online2hobby.blogspot.com/#o2-system">ตรวจสอบสถานะระบบ</a></p>'); urls+=['index.html','mounts.html','finder.html']; ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns); tree=ET.Element('{'+ns+'}urlset');
 for p in sorted(set(urls)): ET.SubElement(ET.SubElement(tree,'{'+ns+'}url'),'{'+ns+'}loc').text=BASE+p
 ET.ElementTree(tree).write(G/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 print(f'{len(C)} cameras, {len(L)} lenses, {len(pairlinks)} pairs, {len(set(urls))} sitemap URLs')
@@ -37,10 +37,11 @@ tracked=['v1/data/cameras.json','v2/data/lenses.json','v2/data/camera-lab-tests.
          'v2/data/lens-lab-tests.json','v2/manifest.json','v2/js/catalog-v9.5.2.js',
          'gearlab/index.html','gearlab/mounts.html','gearlab/mounts.json',
          'gearlab/mounts-v9.8.js','gearlab/style.css','gearlab/sitemap.xml',
-         'gearlab/manager.html','gearlab/manager.js','gearlab/cameras.html','gearlab/lenses.html']
+         'gearlab/manager.html','gearlab/manager.js','gearlab/cameras.html','gearlab/lenses.html',
+         'gearlab/finder.html','gearlab/finder.css','gearlab/finder.js','gearlab/finder-core.js','gearlab/finder-features.json']
 tracked += ['gearlab/'+p for p in generated]
 digests={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in sorted(set(tracked))}
-receipt={'schemaVersion':1,'release':'9.9.1','expectedTheme':'9.9.1',
+receipt={'schemaVersion':1,'release':'10.0','expectedTheme':'10.0',
          'manifestRelease':json.loads((ROOT/'v2/manifest.json').read_text())['release'],
          'comparisonModule':'js/catalog-v9.5.2.js','cameraCount':len(C),'lensCount':len(L),
          'cameraLabRecordCount':len(lab),'pairCount':len(pairlinks),'sitemapCount':len(set(urls)),
