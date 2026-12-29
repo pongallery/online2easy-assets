@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "note": "Native manufacturer firmware; third-party review used only where noted. Missing fields unknown. Video values rounded nominal max fps at listed max resolution, not bitrate or image quality.",
+  "records": {
+    "Sony A6000": {
+      "peaking": {
+        "value": true,
+        "source": "https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000508199.html"
+      },
+      "evf": {
+        "value": true,
+        "source": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6000/specifications"
+      },
+      "ibis": {
+        "value": false,
+        "source": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6000/specifications"
+      },
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 60
+        },
+        "source": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6000/specifications"
+      }
+    },
+    "Sony A6600": {
+      "peaking": {
+        "value": true,
+        "source": "https://helpguide.sony.net/ilc/1940/v1/en/contents/TP0002685327.html"
+      },
+      "evf": {
+        "value": true,
+        "source": "https://helpguide.sony.net/ilc/1940/v1/en/contents/TP0002687049.html"
+      },
+      "ibis": {
+        "value": true,
+        "source": "https://helpguide.sony.net/ilc/1940/v1/en/contents/TP0002687049.html"
+      },
+      "video": {
+        "value": {
+          "height": 2160,
+          "fps": 30
+        },
+        "source": "https://www.sony.com/electronics/support/e-mount-body/ilce-6600/specifications"
+      }
+    },
+    "Canon EOS 600D": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 30
+        },
+        "source": "https://ph.canon/en/support/6200098100"
+      }
+    },
+    "Canon EOS 550D": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 30
+        },
+        "source": "https://global.canon/zh/c-museum/product/dslr804.html"
+      }
+    },
+    "Canon EOS 60D": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 30
+        },
+        "source": "https://global.canon/ja/c-museum/product/dslr805.html"
+      }
+    },
+    "Canon EOS 70D": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 30
+        },
+        "source": "https://global.canon/en/c-museum/product/dslr816.html"
+      }
+    },
+    "Canon EOS 7D Mark II": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 60
+        },
+        "source": "https://global.canon/en/c-museum/product/dslr819.html"
+      }
+    },
+    "Nikon D3300": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 60
+        },
+        "source": "https://www.nikonusa.com/p/d3300/1532"
+      }
+    },
+    "Nikon D7000": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 24
+        },
+        "source": "https://www.nikon.com/company/news/2010/0915_d7000_02/"
+      }
+    },
+    "Pentax K-5": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 25
+        },
+        "source": "https://www.ricoh-imaging.co.jp/japan/news/2010/201019.html"
+      },
+      "ibis": {
+        "value": true,
+        "source": "https://www.ricoh-imaging.co.jp/english/products/k-5/feature_1.html"
+      }
+    },
+    "Pentax K10D": {
+      "ibis": {
+        "value": true,
+        "source": "https://www.ricoh-imaging.co.jp/english/support/man-pdf/k10d.pdf"
+      }
+    },
+    "Olympus E-510": {
+      "ibis": {
+        "value": true,
+        "source": "https://www.dpreview.com/products/om-system-olympus/slrs/oly_e510/"
+      }
+    },
+    "Olympus E-420": {
+      "ibis": {
+        "value": false,
+        "source": "https://www.dpreview.com/products/om-system-olympus/slrs/oly_e420/"
+      }
+    }
+  }
+}
