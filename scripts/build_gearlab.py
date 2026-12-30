@@ -6,7 +6,7 @@ import json, hashlib, html, re, math, shutil, os, xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 from itertools import combinations
 
-VERSION='1.0.8'
+VERSION='1.0.9'
 BASE='https://pongallery.github.io/online2easy-assets/gearlab/'
 BLOG='https://online2hobby.blogspot.com/'
 FILES={'camera':'v1/data/cameras.json','lens':'v2/data/lenses.json',
@@ -143,7 +143,7 @@ def delta(x,y,unit=''):
 def page(g,p,title,description,body):
     f=g/p;f.parent.mkdir(parents=True,exist_ok=True)
     canon=BASE+p
-    nav=link(p,'index.html','GearLab')+' · '+link(p,'finder.html','Camera Finder')+' · '+link(p,'comparisons.html','เปรียบเทียบ')+' · <a href="'+BLOG+'">Online2Easy Blog</a>'
+    nav=link(p,'index.html','GearLab')+' · '+link(p,PICK,'เลือกกล้องตามงาน')+' · '+link(p,'finder.html','Camera Finder')+' · '+link(p,'comparisons.html','เปรียบเทียบ')+' · <a href="'+BLOG+'">Online2Easy Blog</a>'
     f.write_text(f'<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | Online2Easy GearLab</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{e(canon)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{e(canon)}"><meta property="og:type" content="website"><link rel="stylesheet" href="{e(rel(p,"style.css"))}"><link rel="stylesheet" href="{e(rel(p,"studio-comparison.css"))}"></head><body><nav>{nav}</nav><main><h1>{e(title)}</h1><p>{e(description)}</p>{body}</main><footer>Online2Easy GearLab · {link(p,"index.html","กลับสู่ฐานข้อมูล")}</footer></body></html>',encoding='utf-8')
 def lab_section(d,k,n):
     r=d[k+'Lab']['records'].get(n,{})
@@ -660,6 +660,139 @@ def compare(d,k,a,b):
     body=photos(k,p,[(a,x),(b,y)])+body
     return p,body.replace('<p>- · -</p>','').replace(' · -</p>','</p>').replace('<p>- · ','<p>')
 CSS='''.pair-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pair-hero .panel{margin:0}.pair-hero h2{margin:0 0 8px}.evidence{padding:12px;border-left:4px solid #a34318;background:rgba(163,67,24,.07)}.scroll table{min-width:560px}th[scope=row]{background:transparent;font-weight:600}@media(max-width:600px){.pair-hero{grid-template-columns:1fr}.scroll table{min-width:500px}}'''
+PICK='choose-camera.html'
+PICK_STYLE="""#pick{border-top:4px solid #e47728;padding:18px;background:#80808010;border-radius:12px}#pick fieldset{margin:10px 0;border:0;padding:0}#pick label{margin:0}#pick .controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}#pick select,#pick input[type=search]{display:block;width:100%;background:Canvas;color:CanvasText}#pick .options{display:flex;flex-wrap:wrap;gap:8px}#pick .options label,#pick button{background:#8881;color:inherit;padding:7px 12px;border:1px solid #8888;border-radius:22px;cursor:pointer}#pick .options label:has(:checked){background:#126090;color:white}#pick input{accent-color:#d56b22}#pick button{font-weight:700}#counts{font-weight:bold;margin:18px 0}#results{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}#results article{margin:0;overflow-wrap:anywhere;position:relative;padding:16px}#results h2{font-size:1.18rem;margin:0 0 4px}#results p{margin:6px 0}#results b{font-size:1.55rem}#results summary{cursor:pointer;font-weight:600}#results details{margin:9px 0}#results .track{background:#8883;height:7px;border-radius:8px;margin:4px 0 10px}#results i{display:block;background:#2082bb;height:100%;border-radius:8px}#results .rank{border-left:4px solid #ed852d;padding-left:8px}#results [hidden]{display:none!important}#results ul{margin:4px 0;padding-left:22px}@media(max-width:700px){#results,#pick .controls{grid-template-columns:1fr}}"""
+PICK_JS=r"""
+(()=>{
+ const form=document.querySelector('#pick'), list=document.querySelector('#results'), rows=Array.from(list.children);
+ const clean=s=>s.toLowerCase().replace(/[\s./_-]/g,'');
+ function render(){
+   const job=form.elements.job.value, terms=form.elements.query.value.trim().split(/\s+/).map(clean);
+   const checks=Array.from(form.querySelectorAll('input:checked'),x=>x.value);
+   let count=0,ranked=0,previous=null,place=0,unknown=0;
+   document.querySelectorAll('.criterion').forEach(x=>x.hidden=x.dataset.job!==job);
+   for(const row of rows){
+     const block=row.querySelector('[data-job="'+job+'"]');
+     row.points=block.dataset.score===''?null:Number(block.dataset.score);
+     const tags=row.dataset.tags.split(' '),missing=row.dataset.missing.split(' ');
+     const nameOkay=terms.every(t=>clean(row.dataset.search).includes(t));
+     row.hidden=!nameOkay||!checks.every(k=>tags.includes(k));
+     if(nameOkay && row.hidden && checks.every(k=>tags.includes(k)||missing.includes(k)))unknown++;
+   }
+   rows.sort((a,b)=>(b.points??-1)-(a.points??-1)||a.dataset.search.localeCompare(b.dataset.search));
+   for(const row of rows){
+     list.appendChild(row);if(row.hidden)continue;
+     count++;
+     if(row.points!==null){ ranked++; if(row.points!==previous)place=ranked;previous=row.points }
+     row.querySelector('.rank').textContent=row.points===null?'ยังจัดอันดับไม่ได้':'อันดับ '+place+' ในผลค้นหา';
+   }
+   document.querySelector('#counts').textContent=(count?'พบ '+count+' รุ่น · มีคะแนน '+ranked+' รุ่น · ข้อมูลคะแนนยังไม่ครบ '+(count-ranked)+' รุ่น':'ไม่พบกล้องที่ตรงเงื่อนไข ลองลดตัวกรองหรือล้างคำค้น')+(unknown?' · อีก '+unknown+' รุ่นยังยืนยันฟีเจอร์ที่เลือกไม่ได้':'');
+ }
+ form.addEventListener('input',render);form.addEventListener('change',render);
+ form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('reset',()=>setTimeout(render,0));render();
+})();
+"""
+def picker(d):
+    filters={'ibis':'กันสั่นในบอดี้','peaking':'Focus Peaking','evf':'ช่องมองภาพ EVF','uhd':'วิดีโอ 4K ขึ้นไป','blog':'มีบทความในบล็อก','pair':'มีคู่เปรียบเทียบ'}
+    options=''.join(f'<option value="{i}">{title}</option>' for i,(title,_,_) in enumerate(USES))
+    chips=''.join(f'<label><input type="checkbox" value="{k}"> {v}</label>' for k,v in filters.items())
+    out=['<style>'+PICK_STYLE+'</style><noscript>เปิด JavaScript เพื่อกรองและเรียงอันดับ ด้านล่างแสดงข้อมูลทุกรุ่น</noscript><form id="pick"><div class="controls"><label>งานที่ถ่าย<select name="job">'+options+'</select></label><label>ค้นหารุ่น ยี่ห้อ หรือเมาท์<input type="search" name="query" placeholder="เช่น M50 หรือ Sony"></label></div><fieldset><legend>ต้องการครบทุกข้อที่เลือก</legend><div class="options">'+chips+'</div></fieldset><button type="reset">ล้างตัวกรอง</button></form>']
+    for i,(title,w,tip) in enumerate(USES):
+        out.append(f'<p class="criterion" data-job="{i}"><strong>{title}</strong> · '+' + '.join(FACTORS[k]+' '+str(v)+'%' for k,v in w.items())+'<small>'+tip+'</small></p>')
+    out.append('<small>คะแนนประเมินตามเกณฑ์ Online2Easy เต็ม 100 เท่ากันใช้อันดับร่วม ขาดข้อมูลจะแสดง - และแยกไว้ท้ายรายการ ตัวกรองเลือกเฉพาะฟีเจอร์ที่มีแหล่งอ้างอิง</small><p id="counts" role="status"></p><div id="results">')
+    pairs={n:[] for n in data_index(d,'camera')}
+    for a,b in d['pairs']['cameraPairs']:
+        for n,other in ((a,b),(b,a)):pairs[n].append(link(PICK,pairpath('camera',a,b),'เทียบกับ '+other))
+    for n,row in sorted(data_index(d,'camera').items()):
+        values=factors(d,n);posts=articles(n,row)
+        tests={k:values[k][0]>0 if k in values else None for k in ('ibis','peaking','evf')}
+        video=d['features']['records'].get(n,{}).get('video',{}).get('value') or {}
+        tests.update(uhd=video['height']>=2160 if 'height' in values else None,blog=bool(posts),pair=bool(pairs[n]))
+        tags=' '.join(k for k,v in tests.items() if v);missing=' '.join(k for k,v in tests.items() if v is None)
+        detail=' · '.join(e(row.get(k)) for k in ('type','sensor','mount'))
+        search=e(n+' '+str(row.get('mount') or '')+' '+str(row.get('sensor') or ''))
+        out.append(f'<article class="panel" data-tags="{tags}" data-missing="{missing}" data-search="{search}"><small class="rank"></small><h2>'+link(PICK,modelpath('camera',n),n)+'</h2><small>'+detail+'</small>')
+        for i,(title,w,_) in enumerate(USES):
+            total=use_score(values,w);score='' if total is None else str(total)
+            out.append(f'<div class="criterion" data-job="{i}" data-score="{score}"><b>{score_text(total)}</b> / 100 · {title}')
+            if score:out.append(f'<div class="track"><i style="width:{score}%"></i></div>')
+            else:out.append('<small>ขาด '+', '.join(FACTORS[k] for k in w if k not in values)+'</small>')
+            out.append('<details><summary>ดูคะแนนย่อยและที่มา</summary><ul>')
+            for k,weight in w.items():
+                val='-'
+                if k in values:
+                    s,raw,url=values[k];val=src(url,raw)+' · '+score_text(s*weight/100)+' / '+str(weight)
+                out.append('<li>'+FACTORS[k]+' '+val+'</li>')
+            out.append('</ul></details></div>')
+        out.append('<small>'+' · '.join(filters[k] for k in ('ibis','peaking','evf','uhd') if tests[k])+'</small>')
+        if pairs[n]:out.append('<details><summary>เปรียบเทียบ '+str(len(pairs[n]))+' คู่</summary><ul>'+''.join('<li>'+x+'</li>' for x in pairs[n])+'</ul></details>')
+        for t,url in posts:out.append('<p>อ่านจากบล็อก · '+src(url,t)+'</p>')
+        out.append('</article>')
+    return ''.join(out)+'</div><script>'+PICK_JS+'</script>'
+
+BLOG_MENU=[('','หน้าแรก'),('search?q=กล้อง','กล้อง'),('search?q=เลนส์','เลนส์'),('search?q=ซ่อม','ซ่อมบำรุง'),('search?q=แต่งภาพ','แต่งภาพ'),('search?q=Photowalk','Photowalk'),('search?q=AI','AI & Tech'),('#o2-video','Video Center'),('#o2-tools','เครื่องมือช่างภาพ'),('#o2-camera-db','ฐานข้อมูลกล้อง'),('#o2-catalog','เปรียบเทียบ / เลนส์')]
+GEAR_MENU=[('index.html','GearLab'),('choose-camera.html','เลือกกล้องตามงาน'),('finder.html','Camera Finder'),('comparisons.html','เปรียบเทียบ'),('cameras.html','กล้องทุกรุ่น'),('lenses.html','เลนส์ทุกรุ่น'),('mounts.html','ตรวจสอบเมาท์')]
+SOCIAL=[('https://facebook.com/online2easy','Facebook'),('https://www.flickr.com/photos/201231775@N03/','Flickr'),('https://www.youtube.com/@Online2easy','YouTube'),('https://github.com/pongallery','GitHub'),('https://itsamachom.github.io/EOS_ROM_MLV_Modify/','EOS ROM / MLV Modify')]
+O2CSS="""
+:root{--ob:#f5f5f2;--oc:#fff;--oi:#252729;--om:#62666b;--ol:#dedfdf;--oa:#a9431c;color-scheme:light;scroll-padding-top:88px}
+html[data-night="1"]{--ob:#17191c;--oc:#23262a;--oi:#ededed;--om:#b6bbc2;--ol:#41454b;--oa:#ffad7c;color-scheme:dark}
+body{margin:0;background:var(--ob);color:var(--oi);font:16px/1.75 'Noto Sans Thai',Tahoma,Arial,sans-serif}
+main{max-width:1150px;min-height:48vh;overflow-wrap:anywhere;padding:12px 20px 22px}
+main>p,.story p,.discussion p{font-family:'Noto Serif Thai',Tahoma,serif;line-height:1.9}
+a{color:var(--oa)}small{color:var(--om)}.panel,th{background:var(--oc);border-color:var(--ol)}td,th{border-color:var(--ol)}
+body input,body select,body textarea,body button{background:var(--oc);color:var(--oi);border-color:var(--ol)}
+body .filters{top:88px}html[data-night] body .cards a{border:1px solid var(--ol);background:var(--oc);font-weight:600;text-decoration:none}html[data-night] body .cards a:hover{border-color:var(--oa)}
+.o2top{position:sticky;top:0;z-index:1000;background:#202426;color:#fff;border-bottom:2px solid #ff9565}
+.o2top>div{max-width:1280px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
+.o2top a{text-decoration:none;font-weight:700}.o2top .o2brand{color:#ff9565;font-size:clamp(20px,3vw,27px);line-height:1.35}
+.o2top span{font-size:14px;color:#ddd;border-left:1px solid #727578;padding-left:12px}
+.o2top .o2home{margin-left:auto;color:#202426;background:#ffad82;font-size:14px;padding:7px 14px;border-radius:8px;white-space:nowrap}
+.o2top .o2home:hover{background:#ffd4bd}
+.o2bar,.o2foot{max-width:1240px;width:calc(100% - 32px);background:var(--oc);border:1px solid var(--ol);border-radius:14px;margin:14px auto;padding:10px 14px}
+.o2bar,.o2sub,.o2foot nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.o2bar a,.o2bar button,.o2sub a,.o2foot nav a,.o2fold summary{border:1px solid var(--ol);border-radius:8px;background:var(--ob);color:var(--oa);padding:6px 10px;text-decoration:none;font:inherit;cursor:pointer}
+.o2sub{max-width:1150px;padding:0 20px;margin:10px auto}.o2sub a{border-color:transparent;color:var(--oi)}
+.o2sub [aria-current],.o2bar a:hover,.o2sub a:hover,.o2foot nav a:hover,.o2bar button:hover{background:var(--oa);color:var(--oc)}
+.o2foot{max-width:1150px;text-align:center;padding:24px 16px;margin:24px auto}
+.o2foot nav{padding:8px 0;justify-content:center}.o2foot nav a{color:var(--oi);padding:9px 16px}.o2foot h2{font-size:21px;margin:14px 0 4px}.o2foot p{color:var(--om);margin:4px 0 10px;font-size:14px}
+.o2foot .return{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding-bottom:15px;border-bottom:1px solid var(--ol);font-weight:bold}
+.o2fold{display:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--oa);outline-offset:3px}
+@media(max-width:800px){.o2bar{display:none}.o2fold{display:block;width:calc(100% - 24px);margin:12px auto}.o2fold .o2bar{display:flex;width:100%;margin:6px auto}.o2fold summary{background:var(--oc);font-weight:600}.o2sub{flex-wrap:nowrap;overflow:auto;padding:4px 12px;gap:2px}.o2sub a{white-space:nowrap;background:var(--oc)}.o2top>div{padding:10px 12px;gap:7px}.o2top span{font-size:12px;padding-left:7px}.o2top .o2home{padding:7px 9px}main{padding:8px 12px}body .filters{position:static}.o2foot nav a{flex:1 1 42%}}
+@media(max-width:350px){.o2top span{display:none}}
+"""
+O2SCRIPT="""<script>(()=>{const root=document.documentElement;let dark=matchMedia('(prefers-color-scheme: dark)').matches;try{let v=localStorage.getItem('o2-gear-night');if(v!==null)dark=v==='1'}catch{}
+function paint(){root.dataset.night=dark?'1':'0';document.querySelectorAll('.o2night').forEach(b=>{b.textContent=dark?'โหมดสว่าง':'โหมดมืด';b.setAttribute('aria-pressed',String(dark))})}
+paint();document.addEventListener('DOMContentLoaded',()=>{paint();document.querySelectorAll('.o2night').forEach(b=>b.onclick=()=>{dark=!dark;paint();try{localStorage.setItem('o2-gear-night',root.dataset.night)}catch{}})})})();</script>"""
+def header109(p):
+    bar='<nav class="o2bar" aria-label="สำรวจบทความ">'+''.join(src(BLOG+u,t) for u,t in BLOG_MENU)+link(p,'finder.html','ค้นหากล้อง (Camera Finder)')+'<button type="button" class="o2night">โหมดมืด</button></nav>'
+    current='comparisons.html' if p.startswith('compare/') else 'cameras.html' if 'models/camera/' in p else 'lenses.html' if 'models/lens/' in p else p
+    sub=''.join(link(p,u,t).replace('<a ', '<a aria-current="page" ' if u==current else '<a ') for u,t in GEAR_MENU)
+    return f'<header class="o2top" id="o2top"><div><a class="o2brand" href="{BLOG}">Online2Easy</a><span>GearLab</span><a class="o2home" href="{BLOG}">← กลับบล็อก</a></div></header>'+bar+'<details class="o2fold"><summary>เมนูบล็อกและโหมดสี</summary>'+bar+'</details><nav class="o2sub" aria-label="เครื่องมือ GearLab">'+sub+'</nav>'
+def footer109(p):
+    icons=''.join('<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>' for u,t in SOCIAL)
+    return '<footer class="o2foot"><div class="return">'+src(BLOG,'← กลับหน้าแรก Online2Easy')+link(p,'index.html','หน้าแรก GearLab')+link(p,'choose-camera.html','เลือกกล้องตามงาน')+'<a href="#o2top">↑ กลับด้านบน</a></div><h2>ติดตาม Online2Easy</h2><p>เรื่องราวการถ่ายภาพ กล้อง เลนส์ และเทคโนโลยี</p><nav aria-label="ช่องทางติดตาม">'+icons+link(p,'index.html','GearLab คลังข้อมูลกล้องและเลนส์')+'</nav><small>Online2Easy · Photo Hobby</small></footer>'
+def theme109(g,urls):
+    css=O2CSS
+    # Scope the chart overrides without changing the legacy Finder stylesheet.
+    def palette(m):
+        return ''.join('html[data-night="1"] '+part.strip()+'{'+props+'}' for sel,props in re.findall(r'([^{}]+)\{([^{}]*)\}',m[1]) for part in sel.split(','))
+    chart=g/'studio-comparison.css'
+    chart.write_text(re.sub(r'@media\(prefers-color-scheme:dark\)\{((?:[^{}]|\{[^{}]*\})*)\}',palette,chart.read_text(encoding='utf-8')),encoding='utf-8')
+    css+='html[data-night="1"] .yes{color:#7ce2a9}html[data-night="1"] .no{color:#ffa59b}html[data-night="0"] .yes{color:#176339}html[data-night="0"] .no{color:#97372c}'
+    css+='html[data-night]{--accent:var(--oa);--muted:var(--om);--border:var(--ol);--surface:var(--oc)}'
+    (g/'online2easy.css').write_text(css,encoding='utf-8')
+    for p in set(urls)|{'manager.html'}:
+        f=g/p
+        if not f.is_file():continue
+        s=f.read_text(encoding='utf-8')
+        head='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&amp;family=Noto+Serif+Thai:wght@400;700&amp;display=swap" media="print" onload="this.media=\'all\'"><link rel="stylesheet" href="'+rel(p,'online2easy.css')+'">'+O2SCRIPT
+        s=re.sub(r'<!--o2head-->.*?<!--/o2head-->','',s,flags=re.S)
+        s=s.replace('</head>','<!--o2head-->'+head+'<!--/o2head--></head>')
+        s=re.sub(r'(<body[^>]*>)\s*(?:<nav>.*?</nav>|<!--o2nav-->.*?<!--/o2nav-->)',lambda m:m[1]+'<!--o2nav-->'+header109(p)+'<!--/o2nav-->',s,count=1,flags=re.S)
+        s=re.sub(r'<footer[^>]*>.*?</footer>',lambda m:footer109(p),s,count=1,flags=re.S)
+        if s.count('<!--o2nav-->')!=1 or 'class="o2foot"' not in s:raise ValueError('ตรวจโครงสร้างเมนู '+p)
+        f.write_text(s,encoding='utf-8')
+
 def build(root,write_script=True,temporary_copy=False):
     root=Path(root);g=root/'gearlab';d=load(root);errors,warnings=validation(d)
     if errors:raise ValueError('\n'.join(errors))
@@ -686,8 +819,11 @@ def build(root,write_script=True,temporary_copy=False):
         page(g,idxname,'ฐานข้อมูล'+('กล้อง' if k=='camera' else 'เลนส์'),f'ค้นหาข้อมูล {len(idx)} รุ่น','<ul>'+''.join(entries)+'</ul>');urls.append(idxname)
         for a,b in d['pairs'].get(k+'Pairs',[]):
             p,body=compare(d,k,a,b);page(g,p,a+' vs '+b,'เปรียบเทียบสเปก ฟีเจอร์ และข้อมูลผลทดสอบของ '+a+' กับ '+b,body);urls.append(p);generated.append(p);pairlinks.append((p,a+' vs '+b))
+    page(g,PICK,'เลือกกล้องตามงานที่ถ่าย','ค้นหาจากกล้อง '+str(len(data_index(d,'camera')))+' รุ่น แล้วเลือกงานและฟีเจอร์ที่ต้องการเพื่อดูอันดับ',picker(d));urls.append(PICK);generated.append(PICK)
     page(g,'comparisons.html','คลังหน้าเปรียบเทียบ','เลือกคู่กล้องและเลนส์ที่มีข้อมูลเพียงพอ พร้อมลิงก์อ้างอิง','<ul>'+''.join('<li>'+link('comparisons.html',p,n)+'</li>' for p,n in pairlinks)+'</ul>');urls.append('comparisons.html')
-    page(g,'index.html','GearLab ฐานข้อมูลและเปรียบเทียบกล้อง เลนส์','คลังข้อมูลจาก Online2Easy พร้อมเครื่องมือและหน้าเปรียบเทียบ','<div class="cards">'+''.join(link('index.html',p,n) for p,n in [('finder.html','Camera Finder'),('comparisons.html','คลังเปรียบเทียบ '+str(len(pairlinks))+' คู่'),('cameras.html','ฐานข้อมูลกล้อง'),('lenses.html','ฐานข้อมูลเลนส์'),('mounts.html','ตรวจสอบเมาท์'),('manager.html','จัดการฐานข้อมูลออนไลน์')])+'</div><p><a href="'+BLOG+'#o2-catalog">เปรียบเทียบแบบโต้ตอบ</a> · <a href="'+BLOG+'#o2-system">ตรวจสอบสถานะระบบ</a></p><h2>หน้าเปรียบเทียบ</h2><ul>'+''.join('<li>'+link('index.html',p,n)+'</li>' for p,n in pairlinks)+'</ul>');urls+=['index.html','mounts.html','finder.html']
+    page(g,'index.html','GearLab ฐานข้อมูลและเปรียบเทียบกล้อง เลนส์','คลังข้อมูลจาก Online2Easy พร้อมเครื่องมือและหน้าเปรียบเทียบ','<div class="cards">'+''.join(link('index.html',p,n) for p,n in [(PICK,'เลือกกล้องตามงาน'),('finder.html','Camera Finder'),('comparisons.html','คลังเปรียบเทียบ '+str(len(pairlinks))+' คู่'),('cameras.html','ฐานข้อมูลกล้อง'),('lenses.html','ฐานข้อมูลเลนส์'),('mounts.html','ตรวจสอบเมาท์'),('manager.html','จัดการฐานข้อมูลออนไลน์')])+'</div><p><a href="'+BLOG+'#o2-catalog">เปรียบเทียบแบบโต้ตอบ</a> · <a href="'+BLOG+'#o2-system">ตรวจสอบสถานะระบบ</a></p><h2>หน้าเปรียบเทียบ</h2><ul>'+''.join('<li>'+link('index.html',p,n)+'</li>' for p,n in pairlinks)+'</ul>');urls+=['index.html','mounts.html','finder.html']
+    theme109(g,urls)
+    generated.append("online2easy.css")
     # Remove only generated pages previously listed in the sitemap and no longer present.
     old=[]
     if (g/'sitemap.xml').exists():
