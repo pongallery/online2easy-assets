@@ -4,10 +4,10 @@
   "expectedTheme": "10.0",
   "manifestRelease": "9.2.0",
   "comparisonModule": "js/catalog-v9.5.2.js",
-  "cameraCount": 26,
+  "cameraCount": 31,
   "lensCount": 15,
   "cameraLabRecordCount": 11,
-  "pairCount": 82,
+  "pairCount": 97,
   "sitemapCount": 130,
   "sha256": {
     "gearlab/article-links.json": "d75ed29480a48f0ee3694acf397d02b59842dc85cecbe753133ba6e2c2e218a1",
@@ -97,7 +97,7 @@
     "gearlab/compare/sony-a6000-vs-sony-a6600.html": "c1d73d7ea9617f3a45aa334eda85718937f888d18276672126fcd77fa3131641",
     "gearlab/comparisons.html": "d70d0adf2f79682011d2c12c33887ba217c05f362f75eafa532976df83572ffc",
     "gearlab/finder-core.js": "d86f70969d6a9b228275de0e12ff06176729500f65cb05113407f3d363f9d8d0",
-    "gearlab/finder-features.json": "deaccdd418c4a1a5f7a6e3d43dda2b23ba83efe9355d98052866eaa6c35c8d43",
+    "gearlab/finder-features.json": "7e7d5d9f7ab7e317805bc4265c5425c9760336a83c63d7e30242c468a8c01cc5",
     "gearlab/finder.css": "8719554b41abe293ff30c4c7c5192fcfa3c69ba165561e864d1aba2943aae548",
     "gearlab/finder.html": "d9e27d84d0d57f16e00be7c63bf36986513a5a854049088191f3ccd109c8a6fd",
     "gearlab/finder.js": "58324cc0bfe15695cc198ee3e7b8e16bac70cf00ebb97563a1d744082cb9b98a",
@@ -153,12 +153,12 @@
     "gearlab/sitemap.xml": "abcfaed8e4bad96dcf0d76fb36a5d0909ae48626d1908932d2b3d9ed268fe708",
     "gearlab/studio-comparison.css": "56db910fcfd5d8f01517ef76cc0872fa2a3117aefeed365a0df7704ca3893e17",
     "gearlab/style.css": "983c2bc4376ff09b9ed3139becf564eed011342b2c88f2e4c5629b30e66e42f0",
-    "v1/data/cameras.json": "d8dc3fd1eaad76441e77a4ecd859c75d1c3bd55af0e53ec72a03fb1c872223bd",
+    "v1/data/cameras.json": "caf5e57aff8883ef26300afb11d6ee24d279a282a49aabb5556f46a162052693",
     "v2/data/camera-lab-tests.json": "30fb6db520f2700f45928e1522c94d0c0cf286741bc2527c0a567402f17b9ff7",
     "v2/data/lens-lab-tests.json": "8d2bdefcab9917910e5a8f595ddb5262bbcab616e7c1e39f8eb7459581b9b972",
     "v2/data/lenses.json": "a669b9a053881bb5b28f485ea315a13caa2430d58eea62f86732b0cf3f9394f8",
     "v2/js/catalog-v9.5.2.js": "78ef9de092f62eeb2713073655d2e7d0b933456f100fc183ed3de3a140404bb6",
     "v2/manifest.json": "221a9ac7108e1855308761b7504e919e88a866bb527fd4458948ed3a9fd82143"
   },
-  "studioVersion": "1.1.2"
+  "studioVersion": "1.6.0"
 }

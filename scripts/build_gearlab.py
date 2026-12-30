@@ -6,7 +6,7 @@ import json, hashlib, html, re, math, shutil, os, xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 from itertools import combinations
 
-VERSION='1.1.2'
+VERSION='1.6.0'
 BASE='https://pongallery.github.io/online2easy-assets/gearlab/'
 BLOG='https://online2hobby.blogspot.com/'
 FILES={'camera':'v1/data/cameras.json','lens':'v2/data/lenses.json',
@@ -58,7 +58,7 @@ def validation(d):
             n=name(row);s=slug(n);tag=n
             if n.casefold() in seen or not s or s in slugs:errors.append(tag+': ชื่อหรือ URL ซ้ำ')
             seen.add(n.casefold());slugs.add(s);indexes[k][n]=row
-            try:articles(n,row);videos(n,row);field_check(row);lens_rating(row)
+            try:articles(n,row);videos(n,row);field_check(row);lens_rating(row);validate160(row,k)
             except ValueError as ex:errors.append(str(ex))
             for key,_ in FIELDS[k]:
                 if not known(row.get(key)):warnings.append(tag+': ขาด '+key)
@@ -645,13 +645,18 @@ def compare(d,k,a,b):
         fa=d['features']['records'].get(a,{});fb=d['features']['records'].get(b,{})
         body+='<h2>ฟีเจอร์สำหรับใช้งานจริง</h2>'+table(['ฟีเจอร์',a,b],[[e(lbl),feature(fa.get(key,{})),feature(fb.get(key,{}))] for key,lbl in FEATURES])
         sa,sb=la.get('spec',{}),lb.get('spec',{})
-        if not va and not vb:body=body[:body.index('<details>')]+body[body.index('</details>')+10:]
-        if d['pairs'].get('showScores',True):body=score_panel(d,a,b)+body
+        if not va and not vb:
+            start=body.index('<details><summary>ดูตารางผลทดสอบและแหล่งอ้างอิง')
+            body=body[:start]+body[body.index('</details>',start)+10:]
+        if d['pairs'].get('showScores',True):body=score_panel(d,a,b)+weighted160(d,a,b)+body
         if sa or sb:body+='<h2>ข้อมูลสเปกเพิ่มเติม</h2>'+table(['ข้อมูล',a,b],[[e(lbl),value(sa.get(key)),value(sb.get(key))] for key,lbl in SPEC if key in sa or key in sb])+'<p>'+src(la.get('specSource'),a)+' · '+src(lb.get('specSource'),b)+'</p>'
 
     else:
-        body+=optics([a,b],[x,y])
+        body+=prime160(x,y)+optics([a,b],[x,y])
         body+='<h2>ผลทดสอบเลนส์</h2><p>ข้อมูลผลทดสอบรายรุ่น ไม่สรุปว่าค่าต่างกันโดยไม่มีวิธีทดสอบที่เทียบกันได้</p><h3>'+e(a)+'</h3>'+lab_section(d,k,a)+'<h3>'+e(b)+'</h3>'+lab_section(d,k,b)
+    body+=more160(k,[x,y])
+    related=[(aa,bb) for aa,bb in d['pairs'].get(k+'Pairs',[]) if len({aa,bb}&{a,b})==1][:4]
+    if related:body+='<h2>เปรียบเทียบกับรุ่นอื่น</h2><ul>'+''.join('<li>'+link(p,pairpath(k,aa,bb),aa+' vs '+bb)+'</li>' for aa,bb in related)+'</ul>'
     body+=reading([(a,x),(b,y)])
     body+='<h2>ข้อจำกัดของข้อมูล</h2><p>สเปกและผลทดสอบในฐานข้อมูลเดิมยังไม่ได้ตรวจสอบซ้ำทุกค่า ตัวเลขไม่ใช่ผลทดสอบของ Online2Easy เครื่องหมาย - หมายถึงยังไม่มีข้อมูลยืนยัน</p><p>'+link(p,'comparisons.html','เลือกคู่เปรียบเทียบอื่น')+' · <a href="'+BLOG+'#o2-catalog">เครื่องมือเปรียบเทียบบน Blogger</a></p>'
     url=d['pairs'].get('discussion',{}).get(p,'')
@@ -888,7 +893,7 @@ def header109(p):
             inner+=f'<a href="{e(href)}"{attr}>{e(t)}'+('<small>'+e(hint)+'</small>' if hint else '')+'</a>'
         return '<details><summary class="'+('here111' if active else '')+'">'+label+'</summary><section>'+inner+'</section></details>'
     choose=group('เลือกกล้อง',[(PICK,'เลือกตามงานที่ถ่าย','จัดอันดับตามงานและฟีเจอร์'),('finder.html','Camera Finder','กรองตามงบประมาณและเมาท์')])
-    gear=group('ฐานข้อมูล',[('cameras.html','กล้องทุกรุ่น',''),('lenses.html','เลนส์ทุกรุ่น',''),('mounts.html','ตรวจสอบเมาท์',''),(BLOG+'#o2-tools','เครื่องมือช่างภาพ',''),(BLOG+'#o2-camera-db','ฐานข้อมูลกล้องบนบล็อก',''),(BLOG+'#o2-catalog','เปรียบเทียบแบบโต้ตอบ','')])
+    gear=group('ฐานข้อมูล',[('kit.html','จับคู่กล้องกับเลนส์','มุมรับภาพ น้ำหนัก และเมาท์'),('cameras.html','กล้องทุกรุ่น',''),('lenses.html','เลนส์ทุกรุ่น',''),('mounts.html','ตรวจสอบเมาท์',''),(BLOG+'#o2-tools','เครื่องมือช่างภาพ',''),(BLOG+'#o2-camera-db','ฐานข้อมูลกล้องบนบล็อก',''),(BLOG+'#o2-catalog','เปรียบเทียบแบบโต้ตอบ','')])
     blog=group('บทความ',[(BLOG+u,t,'') for u,t in BLOG_MENU[1:8]]+[(BLOG+'p/blog-page.html','เกี่ยวกับเรา',''),(BLOG+'p/online2easy.html','ถ่ายภาพกับการเยียวยาจิตใจ','')])
     compare=link(p,'comparisons.html','เปรียบเทียบ')
     if current=='comparisons.html':compare=compare.replace('<a ','<a class="here111" aria-current="page" ')
@@ -920,7 +925,7 @@ def footer109(p):
     icons=''.join('<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>' for u,t in SOCIAL)
     return '<footer class="o2foot"><div class="return"><a data-return-post hidden href="https://online2hobby.blogspot.com/">← กลับบทความต้นทาง</a>'+src(BLOG,'← กลับหน้าแรก Online2Easy')+link(p,'index.html','หน้าแรก GearLab')+src(BLOG+'#o2-catalog','เปรียบเทียบแบบโต้ตอบ')+'<a href="#o2top">↑ กลับด้านบน</a></div><h2>ติดตาม Online2Easy</h2><p>เรื่องราวการถ่ายภาพ กล้อง เลนส์ และเทคโนโลยี</p><nav aria-label="ช่องทางติดตาม">'+icons+link(p,'comparisons.html','คลังคู่เปรียบเทียบ')+'</nav><small>GearLab เป็นส่วนหนึ่งของบล็อก Online2Easy · Photo Hobby</small><details><summary>จัดการเว็บไซต์</summary>'+link(p,'manager.html','จัดการฐานข้อมูล')+src(BLOG+'#o2-system','ตรวจสอบสถานะระบบ')+'</details></footer>'
 def theme109(g,urls):
-    css=O2CSS
+    css=O2CSS+CSS160
     # Scope the chart overrides without changing the legacy Finder stylesheet.
     def palette(m):
         return ''.join('html[data-night="1"] '+part.strip()+'{'+props+'}' for sel,props in re.findall(r'([^{}]+)\{([^{}]*)\}',m[1]) for part in sel.split(','))
@@ -941,10 +946,153 @@ def theme109(g,urls):
         if s.count('<!--o2nav-->')!=1 or 'class="o2foot"' not in s:raise ValueError('ตรวจโครงสร้างเมนู '+p)
         f.write_text(s,encoding='utf-8')
 
-def build(root,write_script=True,temporary_copy=False):
+DETAIL160={
+ 'camera':[('grams','น้ำหนักพร้อมแบตเตอรี่ (กรัม)'),('shots','ภาพต่อการชาร์จ (CIPA)'),('codec','Codec และโหมด'),('rolling','Rolling shutter (ms)'),('noise','ISO สูง • รายละเอียดและนอยส์'),('tracking','AF ติดตาม'),('batteryMode','เงื่อนไขทดสอบแบตเตอรี่')],
+ 'lens':[('grams','น้ำหนัก (กรัม)'),('minfocus','ระยะใกล้สุด (เมตร)'),('macro','กำลังขยายสูงสุด (เท่า)'),('ca','ความคลาดสี'),('distort','ความบิดเบี้ยว'),('manual','การโฟกัสมือหมุน'),('short','ทางยาวโฟกัสเริ่มต้น (มม.)'),('long','ทางยาวโฟกัสปลาย (มม.)')]}
+def validate160(r,k):
+    t=r.get('extra160',{})
+    if not isinstance(t,dict):raise ValueError('ข้อมูลเพิ่มเติมผิดรูปแบบ')
+    if not t:return
+    if not set(t).issubset({x for x,_ in DETAIL160[k]}|{'labURL','specURL','method'}):raise ValueError('ตรวจฟิลด์เพิ่มเติม '+name(r))
+    for fields in (('rolling','noise','tracking','ca','distort'),('grams','shots','codec','minfocus','macro','manual','short','long','batteryMode')):
+        if not any(known(t.get(x)) for x in fields):continue
+        test='rolling' in fields
+        if not https(t.get('labURL' if test else 'specURL')):raise ValueError('ระบุแหล่งข้อมูล HTTPS สำหรับ '+name(r))
+        if test and not str(t.get('method') or '').strip():raise ValueError('ระบุวิธีทดสอบ '+name(r))
+    for x in ('grams','shots','rolling','minfocus','macro','short','long'):
+        if x in t and not (number(t[x]) and 0<t[x]<=1000000):raise ValueError(name(r)+' ตรวจ '+x)
+    for key in ('method','noise','ca','codec','distort','tracking','batteryMode','manual'):
+        if key in t and (not isinstance(t[key],str) or not t[key].strip()):raise ValueError('ตรวจข้อความ '+key)
+    if 'long' in t and ('short' not in t or t['long']<t['short']):raise ValueError(name(r)+' ตรวจช่วงโฟกัส')
+def prime160(x,y):
+    import re
+    mm=[re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)\s*mm',str(r.get('focal','')),re.I) for r in (x,y)]
+    ap=[re.fullmatch(r'f/?([0-9]+(?:\.[0-9]+)?)',str(r.get('aperture','')),re.I) for r in (x,y)]
+    body='<section class="panel"><h2>ภาพที่ได้ต่างกันอย่างไร</h2>'
+    if all(mm):
+        a,b=[float(m[1]) for m in mm if m]
+        if a>0 and b>0:
+            body+='<p>'+('ทางยาวโฟกัสเท่ากัน มุมรับภาพจึงใกล้เคียงกันเมื่อใช้เซนเซอร์ขนาดเดียวกัน' if a==b else f'ที่ตำแหน่งถ่ายเดียวกันบนเซนเซอร์ขนาดเท่ากัน เลนส์ {max(a,b):g} มม. ให้ภาพวัตถุไกลใหญ่กว่าระยะ {min(a,b):g} มม. ประมาณ {max(a,b)/min(a,b):.2f} เท่า ระยะที่สั้นกว่าเก็บฉากรอบตัวแบบได้มากกว่า')+'</p>'
+            body+=table(['ตัวคูณสมมติ',name(x),name(y)],[[str(c)+'×',f'{a*c:g} มม.',f'{b*c:g} มม.'] for c in (1,1.5,1.6,2)])+'<small>มุมรับภาพเทียบฟูลเฟรมโดยสมมติว่าเลนส์ครอบคลุมเซนเซอร์และไม่มีชิ้นเลนส์แปลงระยะ ตรวจเมาท์และวงภาพจริงก่อนใช้</small>'
+    if all(ap):
+        a,b=[float(m[1]) for m in ap if m]
+        if a>0 and b>0:body+='<p>'+('รูรับแสงกว้างสุดเท่ากัน แต่การส่งผ่านแสงและความคมอาจต่างกัน' if a==b else f'เมื่อเปิดกว้างสุด f/{min(a,b):g} รับแสงตามทฤษฎีมากกว่า f/{max(a,b):g} ประมาณ {2*math.log2(max(a,b)/min(a,b)):.2f} สต็อป โดยยังไม่คิดการสูญเสียแสงในเลนส์')+'</p>'
+    return body+'<p>'+('เมาท์ต่างกัน ตรวจรุ่นอะแดปเตอร์และระบบโฟกัส' if x.get('mount')!=y.get('mount') else 'ตรวจการรองรับบอดี้และโหมดโฟกัสตามรุ่น')+'</p></section>'
+
+def more160(k,rs):
+    data=[r.get('extra160',{}) for r in rs];parts=[]
+    for test in (False,True):
+        fields=[(x,l) for x,l in DETAIL160[k] if (x in ('rolling','noise','tracking','ca','distort'))==test]
+        rows=[[l]+[value(t.get(x)) for t in data] for x,l in fields if any(known(t.get(x)) for t in data)]
+        if not rows:continue
+        if test:rows.append(['วิธีทดสอบ']+[e(t.get('method')) for t in data])
+        rows.append(['หลักฐาน']+[src(t.get('labURL' if test else 'specURL')) for t in data])
+        parts.append('<section class="panel"><h2>'+('ผลทดสอบเพิ่มเติม' if test else 'สเปกเพิ่มเติม')+'</h2>'+table(['รายการ']+[name(r) for r in rs],rows)+('<small>อ่านร่วมกับโหมดและวิธีวัดของแต่ละรุ่น ไม่จัดอันดับข้ามวิธีทดสอบ</small>' if test else '')+'</section>')
+    return ''.join(parts)
+def weighted160(d,a,b):
+    if not d['pairs'].get('showScores',True):return ''
+    vals=[assess(d,n)[0] for n in (a,b)]
+    lines=[]
+    for key,title,w in [('still','ภาพนิ่ง',50),('movie','โหมดวิดีโอ',25),('burst','ถ่ายต่อเนื่อง',25)]:
+        x,y=[r[key] for r in vals]
+        lines.append(f'<label>{title} <output>{w}</output><input style="width:100%" type="range" min="0" max="100" value="{w}" data-x="{score_text(x)}" data-y="{score_text(y)}"></label>')
+    return '<details class="panel"><summary>ลองปรับน้ำหนักคะแนนตามงานของคุณ</summary><p>'+e(a)+' / '+e(b)+'</p>'+''.join(lines)+"""<strong role="status"></strong><small>เทียบเฉพาะหมวดที่เลือก ต้องมีข้อมูลครบทั้งคู่ คำนวณจากคะแนนย่อยที่แสดงและหารด้วยผลรวมน้ำหนัก</small><button type="button">คืนค่าเริ่มต้น</button>
+<script>(()=>{const box=document.currentScript.parentElement,rs=[...box.querySelectorAll('input')];function calc(){
+ let w=0,a=0,b=0,missing=false;
+ for(const r of rs){const t=+r.value;r.previousElementSibling.textContent=t;if(!t)continue;
+ if(r.dataset.x==='-'||r.dataset.y==='-')missing=true;
+ w+=t;a+=t*r.dataset.x;b+=t*r.dataset.y}
+ box.querySelector('strong').textContent=!w?'เลือกอย่างน้อยหนึ่งหมวด':missing?'ข้อมูลยังไม่ครบ ลองตั้งหมวดที่ขาดเป็น 0':(a/w).toFixed(1)+' / '+(b/w).toFixed(1)+' คะแนน'}
+ box.oninput=calc;box.querySelector('button').onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);calc()};calc()})();</script></details>"""
+def home160(d):
+    counts=[(len(data_index(d,'camera')),'กล้อง','cameras.html'),(len(data_index(d,'lens')),'เลนส์','lenses.html'),(sum(len(d['pairs'].get(k+'Pairs',[])) for k in ('camera','lens')),'คู่เปรียบเทียบ','comparisons.html')]
+    return '''<section class="welcome160"><small>ONLINE2EASY &nbsp; / &nbsp; GEARLAB</small><h2>วันนี้อยากเลือกกล้องแบบไหน?</h2><p>เริ่มจากงานที่ถ่าย หรือเลือกเลนส์ที่มีอยู่เพื่อดูว่าต้องใช้เมาท์แบบไหน</p><div><a href="choose-camera.html">เลือกกล้องตามงาน →</a> <a href="comparisons.html">ค้นหาคู่เปรียบเทียบ</a> <a href="kit.html">ลองจับคู่กล้องกับเลนส์</a></div></section><div class="stats160">'''+''.join(f'<a href="{u}"><b>{n}</b> {t}</a>' for n,t,u in counts)+'</div><h2>บทความจาก Online2Easy</h2>'+''.join('<p>'+src(BLOG+path.lstrip('/'),t)+'</p>' for path,t in list({urlparse(url).path:title for kind in ('camera','lens') for n,r in data_index(d,kind).items() for title,url in articles(n,r)}.items())[:5])+'<p>'+src(BLOG,'อ่านบทความทั้งหมด →')+'</p>'
+def kit160(d,g):
+    mounts=read(g/'mounts.json');codes={m['name']:m['id'] for m in mounts['mounts']}
+    codes.update({'Canon EF / EF-S':'efs','Nikon F (DX)':'f','Sony E':'e','Pentax K':'k'})
+    def opts(k):
+        arr=[]
+        for n,r in sorted(data_index(d,k).items()):
+            t=r.get('extra160',{});size=size_record(n,r) if k=='camera' else None
+            crop=math.hypot(36,24)/math.hypot(*size[1]) if size else ''
+            f=t.get('short','');z=t.get('long',f)
+            match=re.fullmatch(r'([0-9.]+)(?:[-–]([0-9.]+))?\s*mm',str(r.get('focal','')),re.I)
+            if match and not f:f=match[1];z=match[2] or f
+            arr.append(f'<option value="{e(codes.get(r.get("mount"),"unknown"))}" data-id="{slug(n)}" data-m="{e(r.get("mount"))}" data-g="{t.get("grams","")}" data-c="{crop}" data-f="{e(f)}" data-z="{e(z)}" data-link="{modelpath(k,n)}">{e(n)}</option>')
+        return ''.join(arr)
+    return '<section class="panel" id="kit160"><label>กล้อง <select>'+opts('camera')+'</select></label><label>เลนส์ <select>'+opts('lens')+'''</select></label><label>กรณีทดลองระยะอื่น ใส่ทางยาวโฟกัสจริง (มม.) <input type="number" min="0.1" step="any" placeholder="ตามเลนส์"></label><div role="status"></div><a href="mounts.html">ตรวจเมาท์และตัวอย่างอะแดปเตอร์</a><p><small>คำนวณมุมรับภาพด้วยเส้นทแยงมุมเซนเซอร์เทียบ 36 × 24 มม. ไม่รวมตัวคูณจากออปติก น้ำหนักไม่รวมอะแดปเตอร์ ตรวจวงภาพ ระยะชนกระจก ระบบไฟฟ้าและ AF ก่อนใช้งานเสมอ</small></p></section>
+<script>(()=>{const data='''+json.dumps(mounts,ensure_ascii=False).replace('<','\\u003c')+''';
+const el=document.querySelector('#kit160'),[a,b]=el.querySelectorAll('select'),f=el.querySelector('input'),out=el.querySelector('[role=status]');
+const args=new URLSearchParams(location.hash.slice(1));
+for(const [select,key] of [[a,'camera'],[b,'lens']]){const index=Array.from(select.options).findIndex(o=>o.dataset.id===args.get(key));if(index>=0)select.selectedIndex=index}
+function show(){const x=a.selectedOptions[0],y=b.selectedOptions[0],c=x.dataset,l=y.dataset;
+const src=data.mounts.find(m=>m.id===y.value),dst=data.mounts.find(m=>m.id===x.value);
+out.replaceChildren();
+function line(s){const p=document.createElement('p');p.textContent=s;out.append(p)}
+line(l.m+' → '+c.m);
+if(!src||!dst)line('ตรวจรุ่นเมาท์จริงก่อน ยังสรุปไม่ได้');
+else if(src.id==='efs'&&dst.id==='ef')line('ไม่ควรติด EF-S กับบอดี้ EF โดยตรง');
+else if(src.id===dst.id||src.id==='ef'&&dst.id==='efs')line('อยู่ในกลุ่มเมาท์เดียวกัน ตรวจรุ่นย่อยและวงภาพก่อนติดตั้ง');
+else{const gap=src.ffd-dst.ffd;line(gap>0?'ส่วนต่างระยะหน้าแปลน '+gap.toFixed(2)+' มม. อาจใช้อะแดปเตอร์ได้ ต้องตรวจรุ่นจริง':'ระยะหน้าแปลนไม่พอสำหรับอะแดปเตอร์ธรรมดาที่โฟกัสถึงอินฟินิตี้');
+for(const ex of data.examples.filter(t=>t.lens===src.id&&t.body===dst.id&&/^https:\\/\\//.test(t.source))){const link=document.createElement('a');link.href=ex.source;link.textContent=ex.name;out.append(link)}}
+const v=f.value?+f.value:+l.f,z=f.value?v:+l.z;
+line('มุมรับภาพเทียบฟูลเฟรม · '+(v>0&&z>=v&&+c.c>0?(v*c.c).toFixed(1)+(z>v?'–'+(z*c.c).toFixed(1):'')+' มม.':'-'));
+line('น้ำหนักรวม · '+(+c.g>0&&+l.g>0?(+c.g + +l.g).toFixed(0)+' กรัม':'-'));
+for(const r of [x,y]){const a=document.createElement('a');a.href=r.dataset.link;a.textContent=r.textContent;out.append(a,document.createTextNode(' · '))}}
+el.oninput=show;el.onchange=show;show()})();</script>'''
+CSS160=""".welcome160{padding:clamp(18px,4vw,44px);background:linear-gradient(120deg,#18232b,#203947);border-radius:20px;color:#fff}.welcome160 small{color:#ffad82;letter-spacing:2px}.welcome160 h2{font-size:clamp(23px,4vw,36px);margin:15px 0}.welcome160 a{display:inline-block;margin:6px 8px 6px 0;padding:10px 16px;border-radius:10px;border:1px solid #ffffff55;color:white;text-decoration:none}.welcome160 a:first-child{background:#ffad82;color:#202426;font-weight:bold}.stats160{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stats160 a{background:var(--oc);color:var(--oi);padding:14px;border:1px solid var(--ol);border-radius:12px;text-align:center;text-decoration:none}.stats160 b{display:block;color:var(--oa);font-size:26px}#kit160 select{width:100%}#kit160 [role=status]{padding:12px 18px;background:var(--ob);border-left:3px solid var(--oa);margin:12px 0}.info160{padding:14px 18px;border-left:4px solid var(--oa);background:var(--oc);border-radius:8px}"""
+def collections160(g,d,k,idx,idxname,urls,generated):
+    directory=''
+    for key,caption in [('brand','ยี่ห้อ')]+([('type','ประเภท')] if k=='camera' else []):
+        groups={}
+        for n,r in idx.items():
+            if r.get(key):groups.setdefault(r[key],[]).append(n)
+        used=set()
+        for tag,models in sorted(groups.items()):
+            if len(models)<2 or not slug(tag):continue
+            p='collections/'+k+'-'+key+'-'+slug(tag)+'.html'
+            if p in used:raise ValueError('ชื่อกลุ่มซ้ำ '+tag)
+            used.add(p);title=('กล้อง' if k=='camera' else 'เลนส์')+' '+tag
+            spec=FIELDS[k]
+            chart=table(['รุ่น']+[t for _,t in spec],[[n]+[value(idx[n].get(field)) for field,_ in spec] for n in sorted(models)])
+            entries=''.join('<li>'+link(p,modelpath(k,n),n)+'</li>' for n in sorted(models))
+            related=[(a,b) for a,b in d['pairs'].get(k+'Pairs',[]) if a in models and b in models]
+            content='<h2>สเปกสำคัญ</h2>'+chart+'<h2>ข้อมูลรายรุ่น</h2><ul>'+entries+'</ul>'
+            if related:content+='<h2>เปรียบเทียบภายในกลุ่ม</h2><ul>'+''.join('<li>'+link(p,pairpath(k,a,b),a+' vs '+b)+'</li>' for a,b in related)+'</ul>'
+            page(g,p,title+' · ข้อมูลและสเปก',f'เลือกดู {title} ทั้ง {len(models)} รุ่น เรียกดูสเปกและคู่เปรียบเทียบในกลุ่มเดียวกัน',content)
+            directory+=link(idxname,p,title+' ('+str(len(models))+')');urls.append(p);generated.append(p)
+    return '<div class="cards">'+directory+'</div>' if directory else ''
+
+def index160(k,idx,p):
+    parts=[]
+    for field,label in [('brand','ยี่ห้อ'),('type','ประเภท') if k=='camera' else ('mount','เมาท์')]:
+        groups={}
+        for n,r in sorted(idx.items()):groups.setdefault(str(r.get(field) or 'อื่น ๆ'),[]).append(n)
+        parts.append('<h2>'+label+'</h2>')
+        for title,names in sorted(groups.items()):
+            parts.append('<details class="panel"><summary>'+e(title)+' · '+str(len(names))+' รุ่น</summary><ul>'+''.join('<li>'+link(p,modelpath(k,n),n)+'</li>' for n in names)+'</ul></details>')
+    return ''.join(parts)
+def seo160(g,pages):
+    for p in pages:
+        f=g/p;s=f.read_text(encoding='utf8')
+        label=html.unescape(re.search('<h1[^>]*>(.*?)</h1>',s,re.S)[1])
+        parent='comparisons.html' if p.startswith('compare/') else 'cameras.html' if p.startswith('models/camera/') else 'lenses.html' if p.startswith('models/lens/') else None
+        crumbs=[('GearLab','index.html')] if p!='index.html' else []
+        if parent:crumbs.append((dict(GEAR_MENU)[parent],parent))
+        crumbs.append((label,p))
+        meta={'@context':'https://schema.org','@type':'CollectionPage' if p.startswith('collections/') or p in ('cameras.html','lenses.html','index.html','comparisons.html') else 'WebPage','url':BASE+p,'name':label,'inLanguage':'th','isPartOf':{'@type':'WebSite','name':'Online2Easy','url':BLOG}}
+        if len(crumbs)>1:meta['breadcrumb']={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':BASE+u} for i,(n,u) in enumerate(crumbs,1)]}
+        s=re.sub(r'<script id="seo160".*?</script>','',s,flags=re.S)
+        s=s.replace('</head>','<script id="seo160" type="application/ld+json">'+json.dumps(meta,ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
+        f.write_text(s,encoding='utf8',newline='\n')
+
+def build(root,write_script=True,temporary_copy=False,cache=None):
     root=Path(root);g=root/'gearlab';d=load(root);errors,warnings=validation(d)
     if errors:raise ValueError('\n'.join(errors))
-    urls=[];pairlinks=[];generated=[]
+    urls=[];pairlinks=[];generated=[];reused=set()
+    if cache:
+        cache=Path(cache);cache.mkdir(parents=True,exist_ok=True)
+        common=sha(__file__ if isinstance(__file__,Path) else Path(__file__))+json.dumps(d['pairs'],ensure_ascii=False,sort_keys=True)
     # Static pages are written within a disposable copy; do not delete source files.
     g.mkdir(exist_ok=True)
     if temporary_copy:
@@ -961,18 +1109,42 @@ def build(root,write_script=True,temporary_copy=False):
             related=[pairpath(k,*ab) for ab in d['pairs'].get(k+'Pairs',[]) if n in ab];body+='<h2>หน้าเปรียบเทียบที่เกี่ยวข้อง</h2>'+(''.join('<p>'+link(p,pairpath(k,*ab),' vs '.join(ab))+'</p>' for ab in d['pairs'].get(k+'Pairs',[]) if n in ab) if related else '<p>ยังไม่มีคู่ที่เผยแพร่</p>')
             if k=='camera':body+=profile_table(d,[n])
             elif r.get('optical107'):body+=optics([n],[r])
-            body+=reading([(n,r)])
+            body+='<p class="info160">'+link(p,'kit.html','ลองจับคู่กล้องและเลนส์').replace('kit.html','kit.html#'+k+'='+slug(n))+' · '+link(p,idxname,'เปิดดูรุ่นอื่นในฐานข้อมูล')+'</p>'+more160(k,[r])+reading([(n,r)])
+            if k=='camera':
+                data=factors(d,n)
+                body+='<h2>คะแนนตามงานและความครบถ้วน</h2>'+table(['ลักษณะงาน','คะแนน / 100','ข้อมูลพร้อม'],[[title,score_text(use_score(data,w)),str(len(set(data)&set(w)))+' / '+str(len(w))] for title,w,_ in USES])+'<p>'+link(p,PICK,'ดูเกณฑ์และคะแนนย่อย')+'</p>' if d['pairs'].get('showScores',True) else ''
             body+='<p>ข้อมูลเดิมยังไม่ได้ตรวจสอบซ้ำทุกช่อง</p>'
             page(g,p,n+' — สเปกและข้อมูล','ข้อมูล '+n+' จากฐานข้อมูล GearLab พร้อมแหล่งอ้างอิง',body);urls.append(p);generated.append(p);entries.append('<li>'+link(idxname,p,n)+'</li>')
-        page(g,idxname,'ฐานข้อมูล'+('กล้อง' if k=='camera' else 'เลนส์'),f'ค้นหาข้อมูล {len(idx)} รุ่น','<ul>'+''.join(entries)+'</ul>');urls.append(idxname)
+        page(g,idxname,'ฐานข้อมูล'+('กล้อง' if k=='camera' else 'เลนส์'),f'ค้นหาข้อมูล {len(idx)} รุ่น',collections160(g,d,k,idx,idxname,urls,generated)+index160(k,idx,idxname));urls.append(idxname)
         for a,b in d['pairs'].get(k+'Pairs',[]):
-            p,body=compare(d,k,a,b);page(g,p,a+' vs '+b,'เปรียบเทียบสเปก ฟีเจอร์ และข้อมูลผลทดสอบของ '+a+' กับ '+b,body);urls.append(p);generated.append(p);pairlinks.append((p,a+' vs '+b))
+            p=pairpath(k,a,b)
+            if cache:
+                records=[[idx[n],d[k+'Lab']['records'].get(n),d['features']['records'].get(n)] for n in (a,b)]
+                sig=hashlib.sha256((common+json.dumps([k,records],sort_keys=True,ensure_ascii=False)).encode()).hexdigest()
+                cached=cache/(sig+'.html')
+                if cached.is_file() and cached.with_suffix('.sha').is_file() and sha(cached)==cached.with_suffix('.sha').read_text():
+                    (g/p).parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(cached,g/p);reused.add(p)
+            if p not in reused:
+                p,body=compare(d,k,a,b);page(g,p,a+' vs '+b,'เปรียบเทียบสเปก ฟีเจอร์ และข้อมูลผลทดสอบของ '+a+' กับ '+b,body)
+            urls.append(p);generated.append(p);pairlinks.append((p,a+' vs '+b))
     page(g,PICK,'เลือกกล้องตามงานที่ถ่าย','ค้นหาจากกล้อง '+str(len(data_index(d,'camera')))+' รุ่น แล้วเลือกงานและฟีเจอร์ที่ต้องการเพื่อดูอันดับ',picker(d));urls.append(PICK);generated.append(PICK)
     page(g,'comparisons.html','คลังคู่เปรียบเทียบ','เลือกประเภทหรือค้นหาจากชื่อรุ่น',pair_shelf(d,'comparisons.html'));urls.append('comparisons.html')
-    page(g,'index.html','GearLab · เปรียบเทียบกล้องและเลนส์','GearLab เป็นส่วนหนึ่งของบล็อก Online2Easy ช่วยคุณเทียบสเปกและผลทดสอบ พร้อมอ่านประสบการณ์ใช้งานจริงจากบทความ เพื่อเลือกกล้องและเลนส์ให้เหมาะกับงานที่ถ่าย',pair_shelf(d,'index.html'));urls+=['index.html','mounts.html','finder.html']
+    page(g,'index.html','GearLab · เปรียบเทียบกล้องและเลนส์','GearLab เป็นส่วนหนึ่งของบล็อก Online2Easy ช่วยคุณเทียบสเปกและผลทดสอบ พร้อมอ่านประสบการณ์ใช้งานจริงจากบทความ เพื่อเลือกกล้องและเลนส์ให้เหมาะกับงานที่ถ่าย',home160(d));urls+=['index.html','mounts.html','finder.html']
+    page(g,'kit.html','จับคู่กล้องและเลนส์','ลองตรวจระยะหน้าแปลน น้ำหนัก และมุมรับภาพก่อนเลือกอะแดปเตอร์',kit160(d,g));urls.append('kit.html');generated.append('kit.html')
     write(g/'article-links.json',article_index(d))
     generated.append('article-links.json')
-    theme109(g,urls)
+    fresh=[p for p in urls if p not in reused]
+    theme109(g,fresh)
+    seo160(g,fresh)
+    if cache:
+        for k in ('camera','lens'):
+            idx=data_index(d,k)
+            for a,b in d['pairs'].get(k+'Pairs',[]):
+                p=pairpath(k,a,b)
+                if p in reused:continue
+                records=[[idx[n],d[k+'Lab']['records'].get(n),d['features']['records'].get(n)] for n in (a,b)]
+                sig=hashlib.sha256((common+json.dumps([k,records],sort_keys=True,ensure_ascii=False)).encode()).hexdigest()
+                cached=cache/(sig+'.html');shutil.copyfile(g/p,cached);cached.with_suffix('.sha').write_text(sha(cached))
     generated.append("online2easy.css")
     # Remove only generated pages previously listed in the sitemap and no longer present.
     old=[]
@@ -980,7 +1152,7 @@ def build(root,write_script=True,temporary_copy=False):
         old=[x.text[len(BASE):] for x in ET.parse(g/'sitemap.xml').iter('{'+NS+'}loc') if x.text and x.text.startswith(BASE)]
     removed=[]
     for p in set(old)-set(urls):
-        if re.fullmatch(r'(?:models/(?:camera|lens)/|compare/(?:lens/)?)[a-z0-9-]+\.html',p):
+        if re.fullmatch(r'(?:collections/|models/(?:camera|lens)/|compare/(?:lens/)?)[a-z0-9-]+\.html',p):
             f=g/p
             if f.is_file():f.unlink();removed.append('gearlab/'+p)
     ET.register_namespace('',NS);tree=ET.Element('{'+NS+'}urlset')
@@ -991,17 +1163,18 @@ def build(root,write_script=True,temporary_copy=False):
     # Keep the deployed Blogger version and module loader compatible.
     old_release=read(g/'release.json')
     tracked=set(old_release.get('sha256',{}))
-    tracked={p for p in tracked if not p.startswith(('gearlab/models/','gearlab/compare/'))}
+    tracked={p for p in tracked if not p.startswith(('gearlab/collections/','gearlab/models/','gearlab/compare/'))}
     tracked={p for p in tracked if not p.startswith('gearlab/photos/')}
     tracked.update(f.relative_to(root).as_posix() for f in (g/'photos').rglob('*') if f.is_file())
     tracked|={'gearlab/'+p for p in generated+['comparisons.html','studio-comparison.css']}
+    tracked.update('gearlab/'+p for p in urls)
     digests={p:sha(root/p) for p in sorted(tracked)}
     receipt=dict(old_release,studioVersion=VERSION,cameraCount=len(data_index(d,'camera')),lensCount=len(data_index(d,'lens')),cameraLabRecordCount=len(d['cameraLab']['records']),pairCount=len(pairlinks),sitemapCount=len(set(urls)),sha256=digests)
     write(g/'release.json',receipt)
     if write_script:
         target=root/'scripts/build_gearlab.py';target.parent.mkdir(exist_ok=True)
         if Path(__file__).resolve()!=target.resolve():shutil.copyfile(__file__,target)
-    return {'cameras':receipt['cameraCount'],'lenses':receipt['lensCount'],'pairs':len(pairlinks),'urls':len(set(urls)),'warnings':warnings,'removed':removed}
+    return {'reusedPairs':len(reused),'cameras':receipt['cameraCount'],'lenses':receipt['lensCount'],'pairs':len(pairlinks),'urls':len(set(urls)),'warnings':warnings,'removed':removed}
 if __name__=='__main__':
     import sys
     result=build(Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1],write_script=False)

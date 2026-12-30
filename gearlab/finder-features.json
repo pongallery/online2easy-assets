@@ -137,6 +137,99 @@
         "value": false,
         "source": "https://www.dpreview.com/products/om-system-olympus/slrs/oly_e420/"
       }
+    },
+    "Canon EOS M50": {
+      "video": {
+        "value": {
+          "height": 2160,
+          "fps": 25
+        },
+        "source": "https://global.canon/ja/c-museum/wp-content/uploads/2019/03/dslr874_en.pdf"
+      },
+      "peaking": {
+        "value": true,
+        "source": "https://global.canon/ja/c-museum/wp-content/uploads/2019/03/dslr874_en.pdf"
+      },
+      "evf": {
+        "value": true,
+        "source": "https://global.canon/ja/c-museum/wp-content/uploads/2019/03/dslr874_en.pdf"
+      }
+    },
+    "Canon EOS RP": {
+      "video": {
+        "value": {
+          "height": 2160,
+          "fps": 25
+        },
+        "source": "https://asia.canon/en/support/6200598100"
+      },
+      "peaking": {
+        "value": true,
+        "source": "https://asia.canon/en/support/6200598100"
+      },
+      "evf": {
+        "value": true,
+        "source": "https://asia.canon/en/support/6200598100"
+      }
+    },
+    "Olympus OM-D E-M1": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 30
+        },
+        "source": "https://www.olympus.co.jp/jp/news/2013b/nr130910em1spj.html"
+      },
+      "peaking": {
+        "value": true,
+        "source": "https://www.olympus.co.jp/jp/news/2013b/nr130910em1spj.html"
+      },
+      "evf": {
+        "value": true,
+        "source": "https://www.olympus.co.jp/jp/news/2013b/nr130910em1spj.html"
+      },
+      "ibis": {
+        "value": true,
+        "source": "https://www.olympus.co.jp/jp/news/2013b/nr130910em1spj.html"
+      }
+    },
+    "Olympus OM-D E-M10 Mark III": {
+      "video": {
+        "value": {
+          "height": 2160,
+          "fps": 30
+        },
+        "source": "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk3/spec.html"
+      },
+      "peaking": {
+        "value": true,
+        "source": "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk3/spec.html"
+      },
+      "evf": {
+        "value": true,
+        "source": "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk3/spec.html"
+      },
+      "ibis": {
+        "value": true,
+        "source": "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk3/spec.html"
+      }
+    },
+    "Fujifilm X-T10": {
+      "video": {
+        "value": {
+          "height": 1080,
+          "fps": 60
+        },
+        "source": "https://app.fujifilm-dsc.com/en-int/manual/x-t10/appendix/spec/index.html"
+      },
+      "peaking": {
+        "value": true,
+        "source": "https://app.fujifilm-dsc.com/en-int/manual/x-t10/shooting/focus_mode/index.html"
+      },
+      "evf": {
+        "value": true,
+        "source": "https://app.fujifilm-dsc.com/en-int/manual/x-t10/appendix/spec/index.html"
+      }
     }
   }
 }

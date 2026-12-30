@@ -412,6 +412,151 @@
       "mount": "Sony E",
       "source": null,
       "verification": "legacy"
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS M50",
+      "year": 2018,
+      "mp": 24.1,
+      "sensor": "APS-C",
+      "type": "Mirrorless",
+      "mount": "Canon EF-M",
+      "sizeMM": [
+        116.3,
+        88.1,
+        22.3,
+        14.9,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2019/03/dslr874_en.pdf"
+      ],
+      "source": "https://global.canon/ja/c-museum/wp-content/uploads/2019/03/dslr874_en.pdf",
+      "verification": "reference-linked",
+      "profile107": {
+        "iso": "100–25,600",
+        "focus": "Dual Pixel CMOS AF • 99 หรือ 143 จุดตามเลนส์ ใช้ Contrast AF ใน 4K",
+        "burst": 10,
+        "drive": "10 fps ล็อก AF • 7.4 fps ติดตาม AF/AE",
+        "modes": "4K 24/25p แบบครอป",
+        "rate": null,
+        "reason": "เหมาะกับผู้มีเลนส์ EF-M ที่ต้องการถ่ายภาพต่อเนื่อง หากใช้ 4K ให้เผื่อมุมรับภาพที่แคบลงและลองการโฟกัสกับวัตถุเคลื่อนไหวก่อน",
+        "ref": "https://global.canon/ja/c-museum/wp-content/uploads/2019/03/dslr874_en.pdf",
+        "other": "https://global.canon/en/c-museum/product/dslr874.html"
+      }
+    },
+    {
+      "brand": "Canon",
+      "model": "EOS RP",
+      "year": 2019,
+      "mp": 26.2,
+      "sensor": "Full Frame",
+      "type": "Mirrorless",
+      "mount": "Canon RF",
+      "sizeMM": [
+        132.5,
+        85,
+        35.9,
+        24,
+        "https://asia.canon/en/support/6200598100"
+      ],
+      "source": "https://asia.canon/en/support/6200598100",
+      "verification": "reference-linked",
+      "profile107": {
+        "iso": "100–40,000",
+        "focus": "Dual Pixel CMOS AF • เลือกอัตโนมัติสูงสุด 143 พื้นที่ ใช้ Contrast AF ใน 4K",
+        "burst": 5,
+        "drive": "สูงสุด 5 fps",
+        "modes": "4K 23.98/25p • FHD 50/59.94p",
+        "rate": "4K IPB 120 • FHD 50/59.94p IPB 60 • FHD 25/29.97p IPB 30",
+        "reason": "เหมาะกับผู้ที่ต้องการฟูลเฟรมและใช้เลนส์ RF หากต้องการ 50 หรือ 59.94 ภาพต่อวินาที ให้เลือก Full HD",
+        "ref": "https://asia.canon/en/support/6200598100",
+        "other": null
+      }
+    },
+    {
+      "brand": "Olympus",
+      "model": "OM-D E-M1",
+      "year": 2013,
+      "mp": 16.28,
+      "sensor": "Four Thirds",
+      "type": "Mirrorless",
+      "mount": "Micro Four Thirds",
+      "sizeMM": [
+        130.4,
+        93.5,
+        17.3,
+        13,
+        "https://www.olympus.co.jp/jp/news/2013b/nr130910em1spj.html"
+      ],
+      "source": "https://www.olympus.co.jp/jp/news/2013b/nr130910em1spj.html",
+      "verification": "reference-linked",
+      "profile107": {
+        "iso": "200–25,600",
+        "focus": "81 พื้นที่เมื่อใช้เลนส์ Micro Four Thirds • 37 พื้นที่เมื่อใช้เลนส์ Four Thirds",
+        "burst": 10,
+        "drive": "สูงสุด 10 fps โหมด H ปิดกันสั่น",
+        "modes": "FHD 29.97p MOV",
+        "rate": "FHD 30p Fine 24 • Normal 16",
+        "reason": "เหมาะกับการใช้เลนส์มือหมุนด้วย Focus Peaking และกันสั่นในบอดี้ หากถ่ายวิดีโอให้ตรวจโหมดและเฟิร์มแวร์ เพราะตัวเลขด้านล่างอิงสเปกเปิดตัวรุ่นแรก",
+        "ref": "https://www.olympus.co.jp/jp/news/2013b/nr130910em1spj.html",
+        "other": null
+      }
+    },
+    {
+      "brand": "Olympus",
+      "model": "OM-D E-M10 Mark III",
+      "year": 2017,
+      "mp": 16.05,
+      "sensor": "Four Thirds",
+      "type": "Mirrorless",
+      "mount": "Micro Four Thirds",
+      "sizeMM": [
+        121.5,
+        83.6,
+        17.3,
+        13,
+        "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk3/spec.html"
+      ],
+      "source": "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk3/spec.html",
+      "verification": "reference-linked",
+      "profile107": {
+        "iso": "200–25,600",
+        "focus": "Contrast AF 121 จุด",
+        "burst": 8.6,
+        "drive": "สูงสุด 8.6 fps โหมด H",
+        "modes": "4K 24/25/30p • FHD 50/60p",
+        "rate": "4K IPB 102",
+        "reason": "เหมาะกับการถ่ายวิดีโอ 4K แบบถือกล้องและการใช้เลนส์มือหมุน มีระบบกันสั่นในบอดี้และ Focus Peaking หากต้องการเฟรมเรต 60p ให้ใช้ Full HD",
+        "ref": "https://jp.omsystem.com/product/dslr/om-omd/omd/em10mk3/spec.html",
+        "other": null
+      }
+    },
+    {
+      "brand": "Fujifilm",
+      "model": "X-T10",
+      "year": 2015,
+      "mp": 16.3,
+      "sensor": "APS-C",
+      "type": "Mirrorless",
+      "mount": "Fujifilm X",
+      "sizeMM": [
+        118.4,
+        82.8,
+        23.6,
+        15.6,
+        "https://app.fujifilm-dsc.com/en-int/manual/x-t10/appendix/spec/index.html"
+      ],
+      "source": "https://app.fujifilm-dsc.com/en-int/manual/x-t10/appendix/spec/index.html",
+      "verification": "reference-linked",
+      "profile107": {
+        "iso": "200–6,400",
+        "focus": "เลือกโฟกัสครั้งเดียว AF-S หรือต่อเนื่อง AF-C ได้",
+        "burst": null,
+        "drive": null,
+        "modes": "FHD 24/25/30/50/60p",
+        "rate": null,
+        "reason": "เหมาะกับผู้มีเลนส์เมาท์ X ที่ใช้ Focus Peak Highlight ช่วยโฟกัสเอง และต้องการถ่าย Full HD สูงสุด 60p",
+        "ref": "https://app.fujifilm-dsc.com/en-int/manual/x-t10/appendix/spec/index.html",
+        "other": "https://app.fujifilm-dsc.com/en-int/manual/x-t10/shooting/focus_mode/index.html"
+      }
     }
   ]
 }

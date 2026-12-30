@@ -327,7 +327,69 @@
     [
       "Canon EOS 50D",
       "Canon EOS 60D"
+    ],
+    [
+      "Canon EOS M50",
+      "Canon EOS RP"
+    ],
+    [
+      "Canon EOS M50",
+      "Olympus OM-D E-M1"
+    ],
+    [
+      "Canon EOS M50",
+      "Olympus OM-D E-M10 Mark III"
+    ],
+    [
+      "Canon EOS M50",
+      "Fujifilm X-T10"
+    ],
+    [
+      "Canon EOS RP",
+      "Olympus OM-D E-M1"
+    ],
+    [
+      "Canon EOS RP",
+      "Olympus OM-D E-M10 Mark III"
+    ],
+    [
+      "Canon EOS RP",
+      "Fujifilm X-T10"
+    ],
+    [
+      "Olympus OM-D E-M1",
+      "Olympus OM-D E-M10 Mark III"
+    ],
+    [
+      "Olympus OM-D E-M1",
+      "Fujifilm X-T10"
+    ],
+    [
+      "Olympus OM-D E-M10 Mark III",
+      "Fujifilm X-T10"
     ]
   ],
-  "design": "B"
+  "design": "B",
+  "lensPairs": [
+    [
+      "Canon EF 40mm f/2.8 STM",
+      "Canon EF 50mm f/1.8 STM"
+    ],
+    [
+      "Canon EF 50mm f/1.8 STM",
+      "Canon EF 85mm f/1.8 USM"
+    ],
+    [
+      "Canon FD 28mm f/2.8 S.C.",
+      "Canon FD 50mm f/1.4"
+    ],
+    [
+      "Canon New FD 28mm f/2.8",
+      "Canon New FD 50mm f/1.4"
+    ],
+    [
+      "Nikon AF-S NIKKOR 50mm f/1.8G",
+      "Nikon AF-S NIKKOR 85mm f/1.8G"
+    ]
+  ]
 }
