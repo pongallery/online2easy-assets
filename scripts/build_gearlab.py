@@ -6,7 +6,7 @@ import json, hashlib, html, re, math, shutil, os, xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 from itertools import combinations
 
-VERSION='1.1.1'
+VERSION='1.1.2'
 BASE='https://pongallery.github.io/online2easy-assets/gearlab/'
 BLOG='https://online2hobby.blogspot.com/'
 FILES={'camera':'v1/data/cameras.json','lens':'v2/data/lenses.json',
@@ -860,6 +860,13 @@ O2CSS+="""
 @media(max-width:700px){.list111{grid-template-columns:1fr}.list111 a{padding:14px}.tabs111 button{padding:8px 6px;font-size:14px}.tabs111 output{font-size:13px}.o2top .o2home{padding:8px;font-size:13px}.search111 input{font-size:16px}.o2foot nav{gap:8px}}
 @media(max-width:465px){.o2brand span{display:block;border:0;padding:0;margin:0;font-size:12px;letter-spacing:1px}.o2brand{line-height:1.25;font-size:17px}.o2top>div{gap:6px;padding:0 8px}.tools111{gap:5px}}
 """
+O2CSS+="""
+.brands112{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.o2top .gearlab112{font-size:17px;font-weight:700;color:#fff;border-left:1px solid #ffffff50;padding-left:12px;line-height:1.4}
+.o2top .brands112 a:hover{text-decoration:underline;text-underline-offset:5px}
+.o2top .main111 details section{overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:465px){.brands112{flex-direction:column;align-items:flex-start;gap:1px}.o2top .gearlab112{font-size:14px;padding:0;border:none}.brands112 a{display:flex;min-height:24px;align-items:center}}
+"""
 MENU111="""<script>(()=>{const topbar=document.querySelector('.o2top'),nav=topbar.querySelector('nav'),toggle=topbar.querySelector('.toggle111'),groups=[...nav.querySelectorAll('details')];
 function close(except){groups.forEach(g=>{if(g!==except)g.open=false})}
 function mobile(open){toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('expanded',open);if(!open)close()}
@@ -881,11 +888,11 @@ def header109(p):
             inner+=f'<a href="{e(href)}"{attr}>{e(t)}'+('<small>'+e(hint)+'</small>' if hint else '')+'</a>'
         return '<details><summary class="'+('here111' if active else '')+'">'+label+'</summary><section>'+inner+'</section></details>'
     choose=group('เลือกกล้อง',[(PICK,'เลือกตามงานที่ถ่าย','จัดอันดับตามงานและฟีเจอร์'),('finder.html','Camera Finder','กรองตามงบประมาณและเมาท์')])
-    gear=group('ฐานข้อมูล',[('cameras.html','กล้องทุกรุ่น',''),('lenses.html','เลนส์ทุกรุ่น',''),('mounts.html','ตรวจสอบเมาท์',''),(BLOG+'#o2-tools','เครื่องมือช่างภาพ',''),(BLOG+'#o2-camera-db','ฐานข้อมูลกล้องบนบล็อก','')])
-    blog=group('บทความ',[(BLOG+u,t,'') for u,t in BLOG_MENU[1:8]])
-    compare='<a href="#search-pairs">เปรียบเทียบ</a>' if p=='index.html' else link(p,'comparisons.html','เปรียบเทียบ')
+    gear=group('ฐานข้อมูล',[('cameras.html','กล้องทุกรุ่น',''),('lenses.html','เลนส์ทุกรุ่น',''),('mounts.html','ตรวจสอบเมาท์',''),(BLOG+'#o2-tools','เครื่องมือช่างภาพ',''),(BLOG+'#o2-camera-db','ฐานข้อมูลกล้องบนบล็อก',''),(BLOG+'#o2-catalog','เปรียบเทียบแบบโต้ตอบ','')])
+    blog=group('บทความ',[(BLOG+u,t,'') for u,t in BLOG_MENU[1:8]]+[(BLOG+'p/blog-page.html','เกี่ยวกับเรา',''),(BLOG+'p/online2easy.html','ถ่ายภาพกับการเยียวยาจิตใจ','')])
+    compare=link(p,'comparisons.html','เปรียบเทียบ')
     if current=='comparisons.html':compare=compare.replace('<a ','<a class="here111" aria-current="page" ')
-    return f'''<header class="o2top" id="o2top"><div><a class="o2brand" aria-label="หน้าแรก Online2Easy GearLab" href="{rel(p,'index.html')}">Online2Easy<span>GearLab</span></a>
+    return f'''<header class="o2top" id="o2top"><div><div class="brands112"><a class="o2brand" aria-label="หน้าแรกบล็อก Online2Easy" href="{BLOG}">Online2Easy</a><a class="gearlab112" aria-label="หน้าแรก GearLab" href="{rel(p,'index.html')}">GearLab</a></div>
 <button type="button" class="toggle111" aria-label="เมนูหลัก" aria-expanded="false" aria-controls="pages111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="pages111" class="main111" aria-label="เมนูหลัก">{choose}{compare}{gear}{blog}</nav>
 <div class="tools111"><button type="button" class="o2night" aria-label="โหมดมืด" title="สลับโหมดสี"><svg class="moon111" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 21 14Z"/></svg><svg class="sun111" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><a class="o2home" href="{BLOG}">← กลับบล็อก</a></div></div></header>'''+MENU111+trail(p)
@@ -911,7 +918,7 @@ def pair_shelf(d,p):
 <div class="tabs111" role="group" aria-label="กรองประเภท"><button value="all" aria-pressed="true">ทั้งหมด</button><button value="camera">กล้อง</button><button value="lens">เลนส์</button><output aria-live="polite"></output></div><div class="list111">'''+''.join(blocks)+'</div><p hidden>ไม่พบคู่ที่ตรงกัน ลองเปลี่ยนชื่อรุ่นหรือเลือก “ทั้งหมด”</p></section>'+PAIRJS
 def footer109(p):
     icons=''.join('<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>' for u,t in SOCIAL)
-    return '<footer class="o2foot"><div class="return"><a data-return-post hidden href="https://online2hobby.blogspot.com/">← กลับบทความต้นทาง</a>'+src(BLOG,'← กลับหน้าแรก Online2Easy')+link(p,'index.html','หน้าแรก GearLab')+src(BLOG+'#o2-catalog','เปรียบเทียบแบบโต้ตอบ')+'<a href="#o2top">↑ กลับด้านบน</a></div><h2>ติดตาม Online2Easy</h2><p>เรื่องราวการถ่ายภาพ กล้อง เลนส์ และเทคโนโลยี</p><nav aria-label="ช่องทางติดตาม">'+icons+link(p,'comparisons.html','คลังคู่เปรียบเทียบ')+'</nav><small>Online2Easy · Photo Hobby</small><details><summary>จัดการเว็บไซต์</summary>'+link(p,'manager.html','จัดการฐานข้อมูล')+src(BLOG+'#o2-system','ตรวจสอบสถานะระบบ')+'</details></footer>'
+    return '<footer class="o2foot"><div class="return"><a data-return-post hidden href="https://online2hobby.blogspot.com/">← กลับบทความต้นทาง</a>'+src(BLOG,'← กลับหน้าแรก Online2Easy')+link(p,'index.html','หน้าแรก GearLab')+src(BLOG+'#o2-catalog','เปรียบเทียบแบบโต้ตอบ')+'<a href="#o2top">↑ กลับด้านบน</a></div><h2>ติดตาม Online2Easy</h2><p>เรื่องราวการถ่ายภาพ กล้อง เลนส์ และเทคโนโลยี</p><nav aria-label="ช่องทางติดตาม">'+icons+link(p,'comparisons.html','คลังคู่เปรียบเทียบ')+'</nav><small>GearLab เป็นส่วนหนึ่งของบล็อก Online2Easy · Photo Hobby</small><details><summary>จัดการเว็บไซต์</summary>'+link(p,'manager.html','จัดการฐานข้อมูล')+src(BLOG+'#o2-system','ตรวจสอบสถานะระบบ')+'</details></footer>'
 def theme109(g,urls):
     css=O2CSS
     # Scope the chart overrides without changing the legacy Finder stylesheet.
@@ -962,7 +969,7 @@ def build(root,write_script=True,temporary_copy=False):
             p,body=compare(d,k,a,b);page(g,p,a+' vs '+b,'เปรียบเทียบสเปก ฟีเจอร์ และข้อมูลผลทดสอบของ '+a+' กับ '+b,body);urls.append(p);generated.append(p);pairlinks.append((p,a+' vs '+b))
     page(g,PICK,'เลือกกล้องตามงานที่ถ่าย','ค้นหาจากกล้อง '+str(len(data_index(d,'camera')))+' รุ่น แล้วเลือกงานและฟีเจอร์ที่ต้องการเพื่อดูอันดับ',picker(d));urls.append(PICK);generated.append(PICK)
     page(g,'comparisons.html','คลังคู่เปรียบเทียบ','เลือกประเภทหรือค้นหาจากชื่อรุ่น',pair_shelf(d,'comparisons.html'));urls.append('comparisons.html')
-    page(g,'index.html','เปรียบเทียบกล้องและเลนส์','ค้นหาคู่ที่สนใจเพื่อดูสเปก ผลทดสอบ และข้อแตกต่างของแต่ละรุ่น',pair_shelf(d,'index.html'));urls+=['index.html','mounts.html','finder.html']
+    page(g,'index.html','GearLab · เปรียบเทียบกล้องและเลนส์','GearLab เป็นส่วนหนึ่งของบล็อก Online2Easy ช่วยคุณเทียบสเปกและผลทดสอบ พร้อมอ่านประสบการณ์ใช้งานจริงจากบทความ เพื่อเลือกกล้องและเลนส์ให้เหมาะกับงานที่ถ่าย',pair_shelf(d,'index.html'));urls+=['index.html','mounts.html','finder.html']
     write(g/'article-links.json',article_index(d))
     generated.append('article-links.json')
     theme109(g,urls)
