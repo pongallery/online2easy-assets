@@ -6,7 +6,7 @@ import json, hashlib, html, re, math, shutil, os, xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 from itertools import combinations
 
-VERSION='1.0.9'
+VERSION='1.1.1'
 BASE='https://pongallery.github.io/online2easy-assets/gearlab/'
 BLOG='https://online2hobby.blogspot.com/'
 FILES={'camera':'v1/data/cameras.json','lens':'v2/data/lenses.json',
@@ -688,6 +688,19 @@ PICK_JS=r"""
    }
    document.querySelector('#counts').textContent=(count?'พบ '+count+' รุ่น · มีคะแนน '+ranked+' รุ่น · ข้อมูลคะแนนยังไม่ครบ '+(count-ranked)+' รุ่น':'ไม่พบกล้องที่ตรงเงื่อนไข ลองลดตัวกรองหรือล้างคำค้น')+(unknown?' · อีก '+unknown+' รุ่นยังยืนยันฟีเจอร์ที่เลือกไม่ได้':'');
  }
+ const key='o2.filters.110',boxes=[...form.querySelectorAll('input[type=checkbox]')];
+ try{
+   const saved=JSON.parse(sessionStorage.getItem(key));
+   if(saved&&/^[0-4]$/.test(saved.job)&&Array.isArray(saved.tags)&&typeof saved.term==='string'){
+    form.elements.job.value=saved.job;form.elements.query.value=saved.term;
+    boxes.forEach(x=>x.checked=saved.tags.includes(x.value));
+   }
+ }catch{}
+ function save(){
+   try{sessionStorage.setItem(key,JSON.stringify({job:form.elements.job.value,term:form.elements.query.value,tags:boxes.filter(x=>x.checked).map(x=>x.value)}))}catch{}
+ }
+ form.addEventListener('input',save);form.addEventListener('change',save);
+ form.addEventListener('reset',()=>{try{sessionStorage.removeItem(key)}catch{}});
  form.addEventListener('input',render);form.addEventListener('change',render);
  form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('reset',()=>setTimeout(render,0));render();
 })();
@@ -741,36 +754,164 @@ main{max-width:1150px;min-height:48vh;overflow-wrap:anywhere;padding:12px 20px 2
 main>p,.story p,.discussion p{font-family:'Noto Serif Thai',Tahoma,serif;line-height:1.9}
 a{color:var(--oa)}small{color:var(--om)}.panel,th{background:var(--oc);border-color:var(--ol)}td,th{border-color:var(--ol)}
 body input,body select,body textarea,body button{background:var(--oc);color:var(--oi);border-color:var(--ol)}
-body .filters{top:88px}html[data-night] body .cards a{border:1px solid var(--ol);background:var(--oc);font-weight:600;text-decoration:none}html[data-night] body .cards a:hover{border-color:var(--oa)}
-.o2top{position:sticky;top:0;z-index:1000;background:#202426;color:#fff;border-bottom:2px solid #ff9565}
-.o2top>div{max-width:1280px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
-.o2top a{text-decoration:none;font-weight:700}.o2top .o2brand{color:#ff9565;font-size:clamp(20px,3vw,27px);line-height:1.35}
-.o2top span{font-size:14px;color:#ddd;border-left:1px solid #727578;padding-left:12px}
-.o2top .o2home{margin-left:auto;color:#202426;background:#ffad82;font-size:14px;padding:7px 14px;border-radius:8px;white-space:nowrap}
-.o2top .o2home:hover{background:#ffd4bd}
-.o2bar,.o2foot{max-width:1240px;width:calc(100% - 32px);background:var(--oc);border:1px solid var(--ol);border-radius:14px;margin:14px auto;padding:10px 14px}
-.o2bar,.o2sub,.o2foot nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
-.o2bar a,.o2bar button,.o2sub a,.o2foot nav a,.o2fold summary{border:1px solid var(--ol);border-radius:8px;background:var(--ob);color:var(--oa);padding:6px 10px;text-decoration:none;font:inherit;cursor:pointer}
-.o2sub{max-width:1150px;padding:0 20px;margin:10px auto}.o2sub a{border-color:transparent;color:var(--oi)}
-.o2sub [aria-current],.o2bar a:hover,.o2sub a:hover,.o2foot nav a:hover,.o2bar button:hover{background:var(--oa);color:var(--oc)}
+body .filters{top:88px}main:has(.library111)>h1{margin:24px 0 4px;letter-spacing:-.02em}main:has(.library111)>p{margin:6px 0 12px;color:var(--om)}html[data-night] body .cards a{border:1px solid var(--ol);background:var(--oc);font-weight:600;text-decoration:none}html[data-night] body .cards a:hover{border-color:var(--oa)}
 .o2foot{max-width:1150px;text-align:center;padding:24px 16px;margin:24px auto}
 .o2foot nav{padding:8px 0;justify-content:center}.o2foot nav a{color:var(--oi);padding:9px 16px}.o2foot h2{font-size:21px;margin:14px 0 4px}.o2foot p{color:var(--om);margin:4px 0 10px;font-size:14px}
 .o2foot .return{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding-bottom:15px;border-bottom:1px solid var(--ol);font-weight:bold}
-.o2fold{display:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--oa);outline-offset:3px}
-@media(max-width:800px){.o2bar{display:none}.o2fold{display:block;width:calc(100% - 24px);margin:12px auto}.o2fold .o2bar{display:flex;width:100%;margin:6px auto}.o2fold summary{background:var(--oc);font-weight:600}.o2sub{flex-wrap:nowrap;overflow:auto;padding:4px 12px;gap:2px}.o2sub a{white-space:nowrap;background:var(--oc)}.o2top>div{padding:10px 12px;gap:7px}.o2top span{font-size:12px;padding-left:7px}.o2top .o2home{padding:7px 9px}main{padding:8px 12px}body .filters{position:static}.o2foot nav a{flex:1 1 42%}}
-@media(max-width:350px){.o2top span{display:none}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--oa);outline-offset:3px}
 """
 O2SCRIPT="""<script>(()=>{const root=document.documentElement;let dark=matchMedia('(prefers-color-scheme: dark)').matches;try{let v=localStorage.getItem('o2-gear-night');if(v!==null)dark=v==='1'}catch{}
-function paint(){root.dataset.night=dark?'1':'0';document.querySelectorAll('.o2night').forEach(b=>{b.textContent=dark?'โหมดสว่าง':'โหมดมืด';b.setAttribute('aria-pressed',String(dark))})}
+function paint(){root.dataset.night=dark?'1':'0';document.querySelectorAll('.o2night').forEach(b=>{b.title=dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด';b.setAttribute('aria-pressed',String(dark))})}
 paint();document.addEventListener('DOMContentLoaded',()=>{paint();document.querySelectorAll('.o2night').forEach(b=>b.onclick=()=>{dark=!dark;paint();try{localStorage.setItem('o2-gear-night',root.dataset.night)}catch{}})})})();</script>"""
+def article_index(d):
+    result={}
+    for kind in ('camera','lens'):
+        by_url={}
+        for n,row in data_index(d,kind).items():
+            for title,url in articles(n,row):
+                path=urlparse(url).path
+                names=by_url.setdefault(path,set())
+                if n in names:continue
+                names.add(n)
+                result.setdefault(path,[]).append([n,modelpath(kind,n)])
+        for a,b in d['pairs'].get(kind+'Pairs',[]):
+            for path,names in by_url.items():
+                if a in names and b in names:result[path].insert(0,[a+' vs '+b,pairpath(kind,a,b)])
+    return result
+
+BRIDGE=r"""<script>
+(()=>{
+const store='o2.article.110',site='https://online2hobby.blogspot.com',incoming=new URLSearchParams(location.hash.slice(1));
+const valid=p=>typeof p==='string'&&/^\/\d{4}\/\d{2}\/[\w%.-]+\.html$/.test(p);
+let path=incoming.get('article'),night=incoming.get('o2night');
+if(incoming.has('o2night')||incoming.has('article')){
+ if(night==='0'||night==='1'){dark=night==='1';try{localStorage.setItem('o2-gear-night',night)}catch{}}
+ try{if(valid(path))sessionStorage.setItem(store,path);else sessionStorage.removeItem(store)}catch{}
+ try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+}else{
+ try{
+  let prev=document.referrer?new URL(document.referrer):null;
+  if(prev&&prev.origin===site){
+   path=prev.pathname;
+   if(valid(path))sessionStorage.setItem(store,path);else sessionStorage.removeItem(store);
+  }else if(!prev||prev.origin===location.origin)path=sessionStorage.getItem(store);
+  else sessionStorage.removeItem(store);
+ }catch{}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ if(valid(path))document.querySelectorAll('[data-return-post]').forEach(a=>{a.href=site+path+'#o2-read-more';a.hidden=false});
+});
+})();
+</script>"""
+O2SCRIPT=O2SCRIPT.replace('paint();document.addEventListener',BRIDGE.split('<script>')[1].split('</script>')[0]+'paint();document.addEventListener')
+def trail(p):
+    parent='comparisons.html' if p.startswith('compare/') else 'cameras.html' if p.startswith('models/camera/') else 'lenses.html' if p.startswith('models/lens/') else None
+    parts=['<a data-return-post hidden href="'+BLOG+'">← กลับบทความต้นทาง</a>']
+    if parent:
+        parts.append(link(p,parent,'← '+dict(GEAR_MENU)[parent]))
+        if 'lens/' not in p:parts.append(link(p,PICK,'ผลค้นหากล้อง'))
+    return '<div class="trail110">'+''.join(parts)+'</div>'
+
+O2CSS+="""
+.o2top{position:sticky;top:0;z-index:1000;background:#202426;color:#fafafa;border-bottom:1px solid #ffffff20}
+.o2top>div{max-width:1150px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:16px;height:70px}
+.o2top a{text-decoration:none}.o2brand{color:#ff9869;font-size:22px;font-weight:700;letter-spacing:-.7px;white-space:nowrap}
+.o2brand span{font-size:17px;color:#f0f2f2;font-weight:600;margin-left:10px;padding-left:10px;border-left:1px solid #ffffff40}
+.o2top .main111{padding:0;margin:0;display:flex;gap:4px;font:600 15px/1.5 'Noto Sans Thai',Tahoma,sans-serif;align-items:center}
+.main111 details{position:relative;padding:0;margin:0;border:0;background:none}
+.main111 summary,.main111>a{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:10px;color:#edf0f3;border-radius:8px;white-space:nowrap}
+.main111 summary::-webkit-details-marker{display:none}
+.main111 summary:after{content:"";width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:rotate(45deg);margin-top:-4px}
+.main111 details[open] summary:after{transform:rotate(225deg);margin-top:3px}
+.main111 details[open] summary,.main111 summary:hover,.main111>a:hover,.main111 .here111{color:#ffb184;background:#ffffff0e}
+.main111 section{position:absolute;left:0;top:calc(100% + 9px);width:258px;max-height:70vh;overflow:auto;border-radius:14px;border:1px solid var(--ol);background:var(--oc);box-shadow:0 12px 36px #0003;padding:9px}
+.main111 section a{display:block;color:var(--oi);padding:10px 12px;border-radius:8px}
+.main111 section a:hover,.main111 [aria-current]{color:var(--oa);background:var(--ob)}
+.main111 section small{font-weight:400;margin-top:2px}
+.tools111{margin-left:auto;display:flex;align-items:center;gap:12px;padding-left:16px;border-left:1px solid #ffffff30}
+.o2top .o2night,.o2top .toggle111{display:grid;place-items:center;padding:0;width:40px;height:40px;border-radius:50%;color:#ffcb92;background:#ffffff0b;border:1px solid #ffffff33}
+.o2top .toggle111{display:none;color:white;border-radius:10px}
+.o2top button:hover{background:#ffffff22}.o2night svg,.toggle111 svg,.search111 svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.o2night .sun111,[data-night="1"] .o2night .moon111{display:none}[data-night="1"] .o2night .sun111{display:block}
+.o2top .o2home{background:#ffad82;color:#211f1e;border-radius:9px;font-size:14px;font-weight:700;padding:8px 14px;white-space:nowrap}.o2top .o2home:hover{background:#ffd3ba}
+.trail110{max-width:1150px;margin:auto;font-size:14px}.trail110 a{display:inline-block;margin:14px 0 0 20px}
+.trail110 [hidden],.o2foot [hidden],.library111 [hidden]{display:none!important}
+.o2foot{background:var(--oc);border:1px solid var(--ol);border-radius:16px;width:calc(100% - 32px)}
+.o2foot nav a{font-weight:600;font-size:14px;text-decoration:none;background:var(--ob);border-radius:9px}.o2foot nav a:hover{color:var(--oa)}
+.o2foot details{margin:14px auto 0;max-width:460px;font-size:14px}.o2foot details a{display:inline-block;margin:6px 10px}.o2foot summary{cursor:pointer;color:var(--om)}
+.o2top :focus-visible{outline:3px solid #ffad82;outline-offset:2px}
+.library111{margin-top:24px}.search111{display:flex;align-items:center;gap:12px;background:var(--oc);border:1px solid var(--ol);border-radius:14px;padding:5px 18px;color:var(--oa);box-shadow:0 4px 18px #00000006}
+.search111:focus-within{outline:2px solid var(--oa)}.search111 input{flex:1;min-width:0;border:none;color:var(--oi);background:transparent;outline:0;padding:10px 0;font-size:17px}
+.tabs111{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:18px 0;border-bottom:1px solid var(--ol)}
+.tabs111 button{background:none;padding:8px 12px;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--om);font-weight:600}
+.tabs111 button[aria-pressed=true]{color:var(--oa);border-color:var(--oa)}
+.tabs111 output{margin-left:auto;font-size:14px;color:var(--om)}
+.list111{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list111 a{display:grid;grid-template-columns:38px 1fr 18px;gap:15px;align-items:center;background:var(--oc);padding:18px;border:1px solid var(--ol);border-radius:14px;color:var(--oi);text-decoration:none;font-size:16px;font-weight:600;line-height:1.45}
+.list111 a:hover{border-color:var(--oa);box-shadow:0 4px 14px #0001}.list111 i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ed7b231a;color:var(--oa)}
+.list111 [data-kind=lens] i{color:#266b99;background:#268ab41a}[data-night="1"] [data-kind=lens] i{color:#8cd5ff}
+.list111 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.list111 em{display:block;font:700 11px/1.7 system-ui;letter-spacing:1.2px;color:var(--om)}.list111 b{color:var(--oa);font-size:20px}
+@media(max-width:995px){
+.o2top>div{height:62px;gap:10px;padding:0 12px}.o2top .toggle111{display:grid;order:-1}
+.o2top .main111{display:none;position:absolute;inset:100% 0 auto;background:#202426;max-height:calc(100dvh - 62px);overflow:auto;padding:10px 14px 20px;box-shadow:0 18px 22px #0003}
+.o2top .main111.expanded{display:block}.main111 section{position:static;width:100%;box-shadow:none;max-height:none}.main111 summary{justify-content:space-between}
+.tools111{border:none;padding:0;gap:8px}.o2brand{font-size:19px}.o2brand span{font-size:14px}
+}
+@media(max-width:700px){.list111{grid-template-columns:1fr}.list111 a{padding:14px}.tabs111 button{padding:8px 6px;font-size:14px}.tabs111 output{font-size:13px}.o2top .o2home{padding:8px;font-size:13px}.search111 input{font-size:16px}.o2foot nav{gap:8px}}
+@media(max-width:465px){.o2brand span{display:block;border:0;padding:0;margin:0;font-size:12px;letter-spacing:1px}.o2brand{line-height:1.25;font-size:17px}.o2top>div{gap:6px;padding:0 8px}.tools111{gap:5px}}
+"""
+MENU111="""<script>(()=>{const topbar=document.querySelector('.o2top'),nav=topbar.querySelector('nav'),toggle=topbar.querySelector('.toggle111'),groups=[...nav.querySelectorAll('details')];
+function close(except){groups.forEach(g=>{if(g!==except)g.open=false})}
+function mobile(open){toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('expanded',open);if(!open)close()}
+toggle.onclick=()=>mobile(!nav.classList.contains('expanded'));
+groups.forEach(g=>g.addEventListener('toggle',()=>{if(g.open)close(g)}));
+document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target)||e.target.closest('a'))mobile(false)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const g=groups.find(x=>x.open);if(g){close();g.querySelector('summary').focus()}else if(nav.classList.contains('expanded')){mobile(false);toggle.focus()}});
+document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))mobile(false)});
+window.addEventListener('pageshow',()=>mobile(false))
+})();</script>"""
 def header109(p):
-    bar='<nav class="o2bar" aria-label="สำรวจบทความ">'+''.join(src(BLOG+u,t) for u,t in BLOG_MENU)+link(p,'finder.html','ค้นหากล้อง (Camera Finder)')+'<button type="button" class="o2night">โหมดมืด</button></nav>'
     current='comparisons.html' if p.startswith('compare/') else 'cameras.html' if 'models/camera/' in p else 'lenses.html' if 'models/lens/' in p else p
-    sub=''.join(link(p,u,t).replace('<a ', '<a aria-current="page" ' if u==current else '<a ') for u,t in GEAR_MENU)
-    return f'<header class="o2top" id="o2top"><div><a class="o2brand" href="{BLOG}">Online2Easy</a><span>GearLab</span><a class="o2home" href="{BLOG}">← กลับบล็อก</a></div></header>'+bar+'<details class="o2fold"><summary>เมนูบล็อกและโหมดสี</summary>'+bar+'</details><nav class="o2sub" aria-label="เครื่องมือ GearLab">'+sub+'</nav>'
+    def group(label,items):
+        active=any(u==current for u,t,hint in items)
+        inner=''
+        for u,t,hint in items:
+            href=u if https(u) else rel(p,u)
+            attr=' aria-current="page"' if current==u else ''
+            inner+=f'<a href="{e(href)}"{attr}>{e(t)}'+('<small>'+e(hint)+'</small>' if hint else '')+'</a>'
+        return '<details><summary class="'+('here111' if active else '')+'">'+label+'</summary><section>'+inner+'</section></details>'
+    choose=group('เลือกกล้อง',[(PICK,'เลือกตามงานที่ถ่าย','จัดอันดับตามงานและฟีเจอร์'),('finder.html','Camera Finder','กรองตามงบประมาณและเมาท์')])
+    gear=group('ฐานข้อมูล',[('cameras.html','กล้องทุกรุ่น',''),('lenses.html','เลนส์ทุกรุ่น',''),('mounts.html','ตรวจสอบเมาท์',''),(BLOG+'#o2-tools','เครื่องมือช่างภาพ',''),(BLOG+'#o2-camera-db','ฐานข้อมูลกล้องบนบล็อก','')])
+    blog=group('บทความ',[(BLOG+u,t,'') for u,t in BLOG_MENU[1:8]])
+    compare='<a href="#search-pairs">เปรียบเทียบ</a>' if p=='index.html' else link(p,'comparisons.html','เปรียบเทียบ')
+    if current=='comparisons.html':compare=compare.replace('<a ','<a class="here111" aria-current="page" ')
+    return f'''<header class="o2top" id="o2top"><div><a class="o2brand" aria-label="หน้าแรก Online2Easy GearLab" href="{rel(p,'index.html')}">Online2Easy<span>GearLab</span></a>
+<button type="button" class="toggle111" aria-label="เมนูหลัก" aria-expanded="false" aria-controls="pages111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="pages111" class="main111" aria-label="เมนูหลัก">{choose}{compare}{gear}{blog}</nav>
+<div class="tools111"><button type="button" class="o2night" aria-label="โหมดมืด" title="สลับโหมดสี"><svg class="moon111" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 21 14Z"/></svg><svg class="sun111" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><a class="o2home" href="{BLOG}">← กลับบล็อก</a></div></div></header>'''+MENU111+trail(p)
+
+PAIRJS=r"""<script>(()=>{const container=document.querySelector('.library111'),input=container.querySelector('input'),buttons=[...container.querySelectorAll('button')],rows=[...container.querySelectorAll('[data-kind]')];let type='all';
+function norm(s){return s.toLowerCase().replace(/[\s._/-]+/g,'')}
+function render(){
+ const tokens=input.value.trim().toLowerCase().split(/\s+|เทียบกับ|กับ/).filter(t=>!['vs','vs.','v'].includes(t)).map(norm);
+ let found=0;
+ rows.forEach(row=>{row.hidden=(type!=='all'&&type!==row.dataset.kind)||!tokens.every(t=>row.dataset.names.split('|').some(name=>name.trim().split(/\s+/).some(part=>norm(part).includes(t))||norm(name).startsWith(t)||norm(name.replace(/^\S+\s+/, '')).startsWith(t)));if(!row.hidden)found++});
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.value===type)));
+ container.querySelector('output').textContent=found+' จาก '+rows.length+' คู่';
+ container.querySelector('p').hidden=found>0;
+}
+input.addEventListener('input',render);buttons.forEach(b=>b.onclick=()=>{type=b.value;render()});render()
+})();</script>"""
+def pair_shelf(d,p):
+    blocks=[]
+    for k,icon in [('camera','<path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/>'),('lens','<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12a7 3 0 0 0 14 0V6M5 12a7 3 0 0 0 14 0"/>')]:
+        for a,b in d['pairs'].get(k+'Pairs',[]):
+            blocks.append(f'<a data-kind="{k}" data-names="{e(a)} | {e(b)}" href="{rel(p,pairpath(k,a,b))}"><i><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></i><span>{e(a)}<em>VS</em>{e(b)}</span><b aria-hidden="true">→</b></a>')
+    return '''<section class="library111"><label class="search111"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search-pairs" aria-label="ค้นหาคู่เปรียบเทียบ" type="search" placeholder="ค้นหารุ่น เช่น 550D หรือ 550D vs 600D"></label>
+<div class="tabs111" role="group" aria-label="กรองประเภท"><button value="all" aria-pressed="true">ทั้งหมด</button><button value="camera">กล้อง</button><button value="lens">เลนส์</button><output aria-live="polite"></output></div><div class="list111">'''+''.join(blocks)+'</div><p hidden>ไม่พบคู่ที่ตรงกัน ลองเปลี่ยนชื่อรุ่นหรือเลือก “ทั้งหมด”</p></section>'+PAIRJS
 def footer109(p):
     icons=''.join('<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>' for u,t in SOCIAL)
-    return '<footer class="o2foot"><div class="return">'+src(BLOG,'← กลับหน้าแรก Online2Easy')+link(p,'index.html','หน้าแรก GearLab')+link(p,'choose-camera.html','เลือกกล้องตามงาน')+'<a href="#o2top">↑ กลับด้านบน</a></div><h2>ติดตาม Online2Easy</h2><p>เรื่องราวการถ่ายภาพ กล้อง เลนส์ และเทคโนโลยี</p><nav aria-label="ช่องทางติดตาม">'+icons+link(p,'index.html','GearLab คลังข้อมูลกล้องและเลนส์')+'</nav><small>Online2Easy · Photo Hobby</small></footer>'
+    return '<footer class="o2foot"><div class="return"><a data-return-post hidden href="https://online2hobby.blogspot.com/">← กลับบทความต้นทาง</a>'+src(BLOG,'← กลับหน้าแรก Online2Easy')+link(p,'index.html','หน้าแรก GearLab')+src(BLOG+'#o2-catalog','เปรียบเทียบแบบโต้ตอบ')+'<a href="#o2top">↑ กลับด้านบน</a></div><h2>ติดตาม Online2Easy</h2><p>เรื่องราวการถ่ายภาพ กล้อง เลนส์ และเทคโนโลยี</p><nav aria-label="ช่องทางติดตาม">'+icons+link(p,'comparisons.html','คลังคู่เปรียบเทียบ')+'</nav><small>Online2Easy · Photo Hobby</small><details><summary>จัดการเว็บไซต์</summary>'+link(p,'manager.html','จัดการฐานข้อมูล')+src(BLOG+'#o2-system','ตรวจสอบสถานะระบบ')+'</details></footer>'
 def theme109(g,urls):
     css=O2CSS
     # Scope the chart overrides without changing the legacy Finder stylesheet.
@@ -820,8 +961,10 @@ def build(root,write_script=True,temporary_copy=False):
         for a,b in d['pairs'].get(k+'Pairs',[]):
             p,body=compare(d,k,a,b);page(g,p,a+' vs '+b,'เปรียบเทียบสเปก ฟีเจอร์ และข้อมูลผลทดสอบของ '+a+' กับ '+b,body);urls.append(p);generated.append(p);pairlinks.append((p,a+' vs '+b))
     page(g,PICK,'เลือกกล้องตามงานที่ถ่าย','ค้นหาจากกล้อง '+str(len(data_index(d,'camera')))+' รุ่น แล้วเลือกงานและฟีเจอร์ที่ต้องการเพื่อดูอันดับ',picker(d));urls.append(PICK);generated.append(PICK)
-    page(g,'comparisons.html','คลังหน้าเปรียบเทียบ','เลือกคู่กล้องและเลนส์ที่มีข้อมูลเพียงพอ พร้อมลิงก์อ้างอิง','<ul>'+''.join('<li>'+link('comparisons.html',p,n)+'</li>' for p,n in pairlinks)+'</ul>');urls.append('comparisons.html')
-    page(g,'index.html','GearLab ฐานข้อมูลและเปรียบเทียบกล้อง เลนส์','คลังข้อมูลจาก Online2Easy พร้อมเครื่องมือและหน้าเปรียบเทียบ','<div class="cards">'+''.join(link('index.html',p,n) for p,n in [(PICK,'เลือกกล้องตามงาน'),('finder.html','Camera Finder'),('comparisons.html','คลังเปรียบเทียบ '+str(len(pairlinks))+' คู่'),('cameras.html','ฐานข้อมูลกล้อง'),('lenses.html','ฐานข้อมูลเลนส์'),('mounts.html','ตรวจสอบเมาท์'),('manager.html','จัดการฐานข้อมูลออนไลน์')])+'</div><p><a href="'+BLOG+'#o2-catalog">เปรียบเทียบแบบโต้ตอบ</a> · <a href="'+BLOG+'#o2-system">ตรวจสอบสถานะระบบ</a></p><h2>หน้าเปรียบเทียบ</h2><ul>'+''.join('<li>'+link('index.html',p,n)+'</li>' for p,n in pairlinks)+'</ul>');urls+=['index.html','mounts.html','finder.html']
+    page(g,'comparisons.html','คลังคู่เปรียบเทียบ','เลือกประเภทหรือค้นหาจากชื่อรุ่น',pair_shelf(d,'comparisons.html'));urls.append('comparisons.html')
+    page(g,'index.html','เปรียบเทียบกล้องและเลนส์','ค้นหาคู่ที่สนใจเพื่อดูสเปก ผลทดสอบ และข้อแตกต่างของแต่ละรุ่น',pair_shelf(d,'index.html'));urls+=['index.html','mounts.html','finder.html']
+    write(g/'article-links.json',article_index(d))
+    generated.append('article-links.json')
     theme109(g,urls)
     generated.append("online2easy.css")
     # Remove only generated pages previously listed in the sitemap and no longer present.
