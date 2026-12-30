@@ -1,1 +1,252 @@
-{"cameraPairs":[["Canon EOS 600D","Sony A6000"],["Canon EOS 550D","Nikon D7000"]]}
+{
+  "cameraPairs": [
+    [
+      "Canon EOS 600D",
+      "Sony A6000"
+    ],
+    [
+      "Canon EOS 550D",
+      "Nikon D7000"
+    ],
+    [
+      "Canon EOS 550D",
+      "Canon EOS 600D"
+    ],
+    [
+      "Canon EOS 550D",
+      "Canon EOS 60D"
+    ],
+    [
+      "Canon EOS 550D",
+      "Canon EOS 70D"
+    ],
+    [
+      "Canon EOS 600D",
+      "Canon EOS 60D"
+    ],
+    [
+      "Canon EOS 600D",
+      "Canon EOS 70D"
+    ],
+    [
+      "Canon EOS 60D",
+      "Canon EOS 70D"
+    ],
+    [
+      "Nikon D3300",
+      "Nikon D7000"
+    ],
+    [
+      "Sony A6000",
+      "Sony A6600"
+    ],
+    [
+      "Canon EOS 550D",
+      "Canon EOS 5D Mark III"
+    ],
+    [
+      "Canon EOS 550D",
+      "Nikon D3300"
+    ],
+    [
+      "Canon EOS 550D",
+      "Pentax K-5"
+    ],
+    [
+      "Canon EOS 550D",
+      "Sony A6000"
+    ],
+    [
+      "Canon EOS 550D",
+      "Sony A6600"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Canon EOS 600D"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Canon EOS 60D"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Canon EOS 70D"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Nikon D700"
+    ],
+    [
+      "Canon EOS 600D",
+      "Nikon D3300"
+    ],
+    [
+      "Canon EOS 600D",
+      "Nikon D7000"
+    ],
+    [
+      "Canon EOS 600D",
+      "Pentax K-5"
+    ],
+    [
+      "Canon EOS 600D",
+      "Sony A6600"
+    ],
+    [
+      "Canon EOS 60D",
+      "Nikon D3300"
+    ],
+    [
+      "Canon EOS 60D",
+      "Nikon D7000"
+    ],
+    [
+      "Canon EOS 60D",
+      "Pentax K-5"
+    ],
+    [
+      "Canon EOS 60D",
+      "Sony A6000"
+    ],
+    [
+      "Canon EOS 60D",
+      "Sony A6600"
+    ],
+    [
+      "Canon EOS 70D",
+      "Nikon D3300"
+    ],
+    [
+      "Canon EOS 70D",
+      "Nikon D7000"
+    ],
+    [
+      "Canon EOS 70D",
+      "Pentax K-5"
+    ],
+    [
+      "Canon EOS 70D",
+      "Sony A6000"
+    ],
+    [
+      "Canon EOS 70D",
+      "Sony A6600"
+    ],
+    [
+      "Nikon D3300",
+      "Nikon D700"
+    ],
+    [
+      "Nikon D3300",
+      "Pentax K-5"
+    ],
+    [
+      "Nikon D3300",
+      "Sony A6000"
+    ],
+    [
+      "Nikon D3300",
+      "Sony A6600"
+    ],
+    [
+      "Nikon D700",
+      "Nikon D7000"
+    ],
+    [
+      "Nikon D7000",
+      "Pentax K-5"
+    ],
+    [
+      "Nikon D7000",
+      "Sony A6000"
+    ],
+    [
+      "Nikon D7000",
+      "Sony A6600"
+    ],
+    [
+      "Pentax K-5",
+      "Sony A6000"
+    ],
+    [
+      "Pentax K-5",
+      "Sony A6600"
+    ],
+    [
+      "Canon EOS 550D",
+      "Nikon D700"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Nikon D3300"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Nikon D7000"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Pentax K-5"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Sony A6000"
+    ],
+    [
+      "Canon EOS 5D Mark III",
+      "Sony A6600"
+    ],
+    [
+      "Canon EOS 600D",
+      "Nikon D700"
+    ],
+    [
+      "Canon EOS 60D",
+      "Nikon D700"
+    ],
+    [
+      "Canon EOS 70D",
+      "Nikon D700"
+    ],
+    [
+      "Nikon D700",
+      "Pentax K-5"
+    ],
+    [
+      "Nikon D700",
+      "Sony A6000"
+    ],
+    [
+      "Nikon D700",
+      "Sony A6600"
+    ],
+    [
+      "Canon EOS 1000D",
+      "Canon EOS 40D"
+    ],
+    [
+      "Canon EOS 1000D",
+      "Canon EOS 450D"
+    ],
+    [
+      "Canon EOS 1000D",
+      "Canon EOS 50D"
+    ],
+    [
+      "Canon EOS 1000D",
+      "Canon EOS 550D"
+    ],
+    [
+      "Canon EOS 1000D",
+      "Canon EOS 600D"
+    ],
+    [
+      "Canon EOS 1000D",
+      "Canon EOS 60D"
+    ],
+    [
+      "Canon EOS 1000D",
+      "Canon EOS 700D"
+    ]
+  ]
+}
