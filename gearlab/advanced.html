@@ -104,7 +104,7 @@ let a=kind.value==='camera'?['Sony A6000','Sony A6600','Canon EOS R7','Fujifilm 
 Array.from(slots.querySelectorAll('select')).forEach((s,i)=>s.value=i<count?(rows[a[i]]?a[i]:names[i]):'')
 }
 function preset(){weights.innerHTML=profiles[kind.value][use.value].map((w,i)=>'<label>'+fields[keys[i]]+'<input type="number" min="0" max="100" value="'+w+'"></label>').join('');draw()}
-let metric='drSteps',point=0;function draw(){el('curve').innerHTML=''
+let rawFocus='',metric='drSteps',point=0;function draw(){el('curve').innerHTML=''
 let ns=Array.from(slots.querySelectorAll('select'),s=>s.value).filter(Boolean),a=ns.map(n=>{const r=rows[n];return kind.value==='lens'&&el('end').value==='T'&&zoom(r)?{...r,full:r.fullT,crop:r.cropT}:r}),w=Array.from(weights.querySelectorAll('input'),i=>i.valueAsNumber),sum=w.reduce((x,y)=>x+y,0),t=el('table'),v=el('verdict')
 el('end').hidden=kind.value!=='lens'||!a.some(zoom);el('dist').hidden=true;el('plots').innerHTML='';t.innerHTML=''
 if(ns.length<2||new Set(ns).size!==ns.length){v.textContent='เลือก 2–4 รุ่นที่ไม่ซ้ำกัน';return}
@@ -121,11 +121,6 @@ let ids=ns.map((_,i)=>i),tag=i=>'<span class="id" style="background:'+palette[i]
 const label=i=>tag(i)+'<b>'+esc(ns[i])+'</b>'
 function card(h,sub,content){return '<article><h2>'+h+'</h2><div class="sub">'+sub+'</div>'+content+'</article>'}
 function grid(v,color,factor,ref){
- const corner=(x,y)=>{let z=1+v*(x*x+y*y)/4680000;return (220+x*z).toFixed(5)+' '+(150+y*z).toFixed(5)}
- let path='M'+corner(127,-120)
- for(let i=128;i<=180;i++)path+='L'+corner(i,-120)
- for(let j=-119;j<=-68;j++)path+='L'+corner(180,j)
- const closeup='<details class="zoom17" style="margin:8px 0"><summary style="cursor:pointer;color:#076d66;font-size:15px">ส่องมุมขวาบน 10×</summary><svg viewBox="377 14.2 46 31.6" style="width:100%;display:block" role="img" aria-label="มุมภาพที่กำลังขยายสิบเท่าจากกริดหนึ่งเท่า"><rect x="377" y="14.2" width="46" height="31.6" fill="#f4f8fa"/><path d="M377 30H400V46" fill="none" stroke="#667986" stroke-dasharray=".5 .4" stroke-width=".11"/><path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="1.1" vector-effect="non-scaling-stroke"/></svg><small>ขยายจากกริด 1× เสมอ · เส้นประคือมุมเดิม</small></details>'
  const k=v*factor/100
  if(!(k>-.333&&k<1))return '<p>ลดระดับการขยายเพื่อดูภาพ</p>'
  const point=(x,y)=>{let scale=1+k*(x*x+y*y)/46800;return (220+x*scale).toFixed(5)+' '+(150+y*scale).toFixed(5)}
@@ -138,7 +133,7 @@ function grid(v,color,factor,ref){
    for(let j=-n;j<=n;j+=6)paths[q]+=(j===-n?'M':'L')+(vertical?point(i,j):point(j,i))
   }
  }
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -8 460 316" role="img" aria-label="ภาพจำลอง '+v+'% ขยาย '+factor+' เท่า" fill="none" stroke-linejoin="round"><rect width="440" height="300" rx="12" fill="#f4f8fa"/>'+(ref?'<path d="'+base+'" stroke="#8093a6" stroke-dasharray="3 4" stroke-width=".6" vector-effect="non-scaling-stroke"/>':'')+'<path d="'+paths[0]+'" stroke="'+color+'" stroke-width=".7" vector-effect="non-scaling-stroke"/><path d="'+paths[1]+'" stroke="'+color+'" stroke-width="1" vector-effect="non-scaling-stroke"/><circle cx="220" cy="150" r="2" fill="'+color+'"/></svg><div style="font-size:14px;color:#30465a;margin:5px 0">มุมภาพเลื่อน '+(Math.abs(v)*Math.hypot(3000,2000)/100).toFixed(2)+' px '+(v<0?'เข้าหาศูนย์กลาง':v>0?'ออกจากศูนย์กลาง':'')+' · ก่อนขยาย</div>'+closeup
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -8 460 316" role="img" aria-label="ภาพจำลอง '+v+'% ขยาย '+factor+' เท่า" fill="none" stroke-linejoin="round"><rect width="440" height="300" rx="12" fill="#f4f8fa"/>'+(ref?'<path d="'+base+'" stroke="#8296aa" stroke-dasharray="4 4" stroke-width="1.25"/>':'')+'<path d="'+paths[0]+'" stroke="'+color+'" stroke-width="1.55"/><path d="'+paths[1]+'" stroke="'+color+'" stroke-width="3"/><circle cx="220" cy="150" r="4" fill="'+color+'"/></svg><div style="font-size:14px;color:#30465a;margin:5px 0">มุมภาพเลื่อน '+(Math.abs(v)*Math.hypot(3000,2000)/100).toFixed(2)+' px '+(v<0?'เข้าหาศูนย์กลาง':v>0?'ออกจากศูนย์กลาง':'')+' · ก่อนขยาย</div>'
 }
 function caption(v){return (v<0?'ภาพป่อง':v>0?'ภาพเว้า':'เส้นตรง')+'　'+(v>0?'+':'')+v.toFixed(2)+'%'}
 function projection(r){
@@ -220,20 +215,45 @@ if(cam&&a.some(r=>r.drSteps)){
 const sn=metric==='snrSteps',steps=sn?['1/8','1/30','1/125','1/500']:['Base ISO','1/500','1/2000','1/4000'],unit=sn?'dB':'สต็อป',cap=sn?40:14
 const val=(i,j)=>a[i][metric]?.[j],x=j=>40+j*120,y=n=>189-164*n/cap
 let svg='<svg viewBox="0 0 440 228" style="display:block;width:100%;max-width:680px;margin:auto" role="img" aria-label="กราฟ RAW '+unit+'"><g font-size="13" fill="#465e65">'
-for(let m=0;m<=cap;m+=sn?10:3.5)svg+='<text x="30" y="'+(y(m)+4)+'" text-anchor="end">'+m+'</text><path d="M40 '+y(m)+'h360" stroke="#d8e3e6"/>'
+for(let m=0;m<=cap;m+=sn?10:3.5)svg+='<text x="30" y="'+(y(m)+4)+'" text-anchor="end">'+m+'</text><path d="M40 '+y(m)+'h360" stroke="#d8e3e6" stroke-width=".65"/>'
 steps.forEach((s,j)=>svg+='<text text-anchor="middle" x="'+x(j)+'" y="212">'+s+'</text>')
-svg+='<path d="M'+x(point)+' 20v169" stroke="#be5a14" stroke-dasharray="3 4"/>'
+svg+='<path d="M'+x(point)+' 20v169" stroke="#be5a14" stroke-width=".8" stroke-dasharray="3 4"/>'
 ids.forEach(i=>{
+svg+='<g data-rawline="'+i+'">'
 let p='',dots=''
 steps.forEach((s,j)=>{let n=val(i,j);if(!Number.isFinite(n))return
 p+=(Number.isFinite(val(i,j-1))?'L':'M')+x(j)+' '+y(n)
-dots+='<circle cx="'+x(j)+'" cy="'+y(n)+'" r="'+(j===point?3.7:2.4)+'" fill="'+palette[i]+'" stroke="white"><title>'+esc(ns[i])+' · '+s+' · '+n+' '+unit+'</title></circle>'})
-svg+='<path d="'+p+'" fill="none" stroke="'+palette[i]+'" stroke-width="1.45" stroke-dasharray="'+['none','9 3','3 3','12 3 3 3'][i]+'"/>'+dots
+dots+='<circle cx="'+x(j)+'" cy="'+y(n)+'" r="'+(j===point?3.1:2.15)+'" fill="'+palette[i]+'" stroke="white" stroke-width=".65"><title>'+esc(ns[i])+' · '+s+' · '+n+' '+unit+'</title></circle>'})
+svg+='<path d="'+p+'" fill="none" stroke="'+palette[i]+'" stroke-width="1.15" vector-effect="non-scaling-stroke" stroke-dasharray="'+['none','9 3','3 3','12 3 3 3'][i]+'"/>'+dots+'</g>'
 })
 svg+='</g></svg>'
 const mix=new Set(a.filter(r=>r.drSteps).map(r=>r.method)).size>1
 const sel=(id,title,opts,index)=>'<label>'+title+' <select id="'+id+'">'+opts.map((v,j)=>'<option '+(index===j?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'
 panel.innerHTML='<article><h2>RAW Lab · อ่านผลตามสภาพแสง</h2><div class="curves">'+sel('rawType','ค่าที่วัด',['Dynamic Range','Noise · SNR 18%'],sn?1:0)+sel('rawPoint','จุดทดสอบ',steps.map(s=>s.startsWith('1/')?s+' วินาที':s),point)+'</div><div class="curves"><div>'+svg+'</div><div aria-live="polite"><h3>'+steps[point]+(steps[point].startsWith('1/')?' วินาที':'')+' · '+unit+'</h3>'+ids.map(i=>'<div class="rawrow"><div>'+label(i)+(a[i].drSteps?'<br><a href="'+esc(a[i].source)+'">'+esc(a[i].method)+'</a>':'')+'</div><strong>'+(Number.isFinite(val(i,point))?(!sn&&a[i].note?.includes('ประมาณ')?'≈ ':'')+val(i,point).toFixed(1):'ไม่มีผลวัด')+'</strong></div>').join('')+'</div></div><p>'+(sn?'SNR สูง หมายถึงสัญญาณเด่นกว่า Noise ที่ระดับเทา 18%':'ยิ่งได้หลายสต็อป ยิ่งเก็บรายละเอียดส่วนมืดและสว่างได้กว้าง')+' · จุดบนแกนเป็นเงื่อนไขทดสอบแยกกัน ระยะห่างไม่ใช่สเกลเวลา</p>'+(mix?'<b style="color:#953d11">วิธีวัดต่างเวอร์ชัน ควรเทียบเฉพาะรุ่นที่ใช้วิธีเดียวกัน</b>':'')+'</article>'
+const lines=panel.querySelectorAll('[data-rawline]')
+const controls=document.createElement('div')
+controls.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:6px 0 12px'
+controls.textContent='เน้นเส้นของรุ่น'
+const available=ids.filter(i=>a[i][metric]?.some(Number.isFinite))
+if(!available.some(i=>ns[i]===rawFocus))rawFocus=''
+function highlight(name){
+ rawFocus=name
+ for(let group of lines)group.style.opacity=!name||ns[+group.dataset.rawline]===name?'1':'0.12'
+ for(let btn of controls.querySelectorAll('button')){
+  const on=btn.value===name
+  btn.setAttribute('aria-pressed',String(on))
+  btn.style.backgroundColor=on?btn.dataset.tint:'#fff'
+  btn.style.color=on?'#fff':btn.dataset.tint
+ }
+}
+for(let i of [-1,...available]){
+ const btn=document.createElement('button'),tint=palette[i]||'#344958'
+ btn.type='button';btn.value=ns[i]||'';btn.dataset.tint=tint
+ btn.textContent=i===-1?'ทั้งหมด':'ABCD'[i];btn.title=ns[i]||'แสดงทุกรุ่น';btn.setAttribute('aria-label',btn.title)
+ btn.style.cssText='min-width:38px;min-height:36px;border-radius:8px;border:1px solid '+tint+';padding:3px 10px;font-weight:600;cursor:pointer'
+ btn.onclick=()=>highlight(btn.value);controls.append(btn)
+}
+panel.querySelector('svg').after(controls);highlight(rawFocus)
 for(let id of ['rawType','rawPoint'])document.getElementById(id).onchange=function(){if(id==='rawType'){metric=this.selectedIndex?'snrSteps':'drSteps';point=this.selectedIndex?2:0}else point=this.selectedIndex;draw();document.getElementById(id).focus({preventScroll:true})}
 }
 
