@@ -66,6 +66,11 @@ window.addEventListener('pageshow',()=>mobile(false))
 const box=document.currentScript.parentElement,rows=[{"model": "Canon EF 50mm f/1.8 II", "mount": "Canon EF", "focal": "50 mm", "full": -1.28, "crop": -0.39, "fullT": null, "cropT": null, "method": "LensTip", "source": "https://www.lenstip.com/424.6-Lens_review-Canon_EF_50_mm_f_1.8_II_Distortion.html", "note": null}],find=q=>box.querySelector(q)
 const esc=x=>String(x??'-').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function grid(v,color,factor,ref){
+ const corner=(x,y)=>{let z=1+v*(x*x+y*y)/4680000;return (220+x*z).toFixed(5)+' '+(150+y*z).toFixed(5)}
+ let path='M'+corner(127,-120)
+ for(let i=128;i<=180;i++)path+='L'+corner(i,-120)
+ for(let j=-119;j<=-68;j++)path+='L'+corner(180,j)
+ const closeup='<details class="zoom17" style="margin:8px 0"><summary style="cursor:pointer;color:#076d66;font-size:15px">ส่องมุมขวาบน 10×</summary><svg viewBox="377 14.2 46 31.6" style="width:100%;display:block" role="img" aria-label="มุมภาพที่กำลังขยายสิบเท่าจากกริดหนึ่งเท่า"><rect x="377" y="14.2" width="46" height="31.6" fill="#f4f8fa"/><path d="M377 30H400V46" fill="none" stroke="#667986" stroke-dasharray=".5 .4" stroke-width=".11"/><path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="1.1" vector-effect="non-scaling-stroke"/></svg><small>ขยายจากกริด 1× เสมอ · เส้นประคือมุมเดิม</small></details>'
  const k=v*factor/100
  if(!(k>-.333&&k<1))return '<p>ลดระดับการขยายเพื่อดูภาพ</p>'
  const point=(x,y)=>{let scale=1+k*(x*x+y*y)/46800;return (220+x*scale).toFixed(5)+' '+(150+y*scale).toFixed(5)}
@@ -78,7 +83,7 @@ function grid(v,color,factor,ref){
    for(let j=-n;j<=n;j+=6)paths[q]+=(j===-n?'M':'L')+(vertical?point(i,j):point(j,i))
   }
  }
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -8 460 316" role="img" aria-label="ภาพจำลอง '+v+'% ขยาย '+factor+' เท่า" fill="none" stroke-linejoin="round"><rect width="440" height="300" rx="12" fill="#f4f8fa"/>'+(ref?'<path d="'+base+'" stroke="#8296aa" stroke-dasharray="4 4" stroke-width="1.25"/>':'')+'<path d="'+paths[0]+'" stroke="'+color+'" stroke-width="1.55"/><path d="'+paths[1]+'" stroke="'+color+'" stroke-width="3"/><circle cx="220" cy="150" r="4" fill="'+color+'"/></svg><div style="font-size:14px;color:#30465a;margin:5px 0">มุมภาพเลื่อน '+(Math.abs(v)*Math.hypot(3000,2000)/100).toFixed(2)+' px '+(v<0?'เข้าหาศูนย์กลาง':v>0?'ออกจากศูนย์กลาง':'')+' · ก่อนขยาย</div>'
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -8 460 316" role="img" aria-label="ภาพจำลอง '+v+'% ขยาย '+factor+' เท่า" fill="none" stroke-linejoin="round"><rect width="440" height="300" rx="12" fill="#f4f8fa"/>'+(ref?'<path d="'+base+'" stroke="#8093a6" stroke-dasharray="3 4" stroke-width=".6" vector-effect="non-scaling-stroke"/>':'')+'<path d="'+paths[0]+'" stroke="'+color+'" stroke-width=".7" vector-effect="non-scaling-stroke"/><path d="'+paths[1]+'" stroke="'+color+'" stroke-width="1" vector-effect="non-scaling-stroke"/><circle cx="220" cy="150" r="2" fill="'+color+'"/></svg><div style="font-size:14px;color:#30465a;margin:5px 0">มุมภาพเลื่อน '+(Math.abs(v)*Math.hypot(3000,2000)/100).toFixed(2)+' px '+(v<0?'เข้าหาศูนย์กลาง':v>0?'ออกจากศูนย์กลาง':'')+' · ก่อนขยาย</div>'+closeup
 }
 function caption(v){return (v<0?'ภาพป่อง':v>0?'ภาพเว้า':'เส้นตรง')+'　'+(v>0?'+':'')+v.toFixed(2)+'%'}
 function projection(r){
