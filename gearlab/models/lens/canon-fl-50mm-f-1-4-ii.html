@@ -58,9 +58,9 @@ window.addEventListener('pageshow',()=>mobile(false))
 </style><h2>ภาพจำลองเลนส์และมุมรับภาพ</h2>
 <div class="toolbar"><select class="sensor" aria-label="เซนเซอร์"><option value="full">Full Frame</option><option value="crop">APS-C</option></select>
 <select class="focalend" aria-label="ระยะซูม"><option value="">ปลายกว้าง</option><option value="T">ปลายไกล</option></select>
-<select class="mag" aria-label="ขยายความบิดเบี้ยว"><option value="1">1×</option><option value="5">5×</option><option value="12" selected>12×</option><option value="20">20×</option></select>
+<select class="mag" aria-label="ขยายความบิดเบี้ยว"><option value="1" selected>1×</option><option value="5">5×</option><option value="12">12×</option><option value="20">20×</option></select>
 <label><input type="checkbox" class="ref" checked> เส้นอ้างอิง</label></div>
-<p>ค่าลบคือภาพป่อง ค่าบวกคือภาพเว้า • เส้นสีจำลองจากเปอร์เซ็นต์ด้วยแบบจำลองแนวรัศมี ยึดมุมทั้งสี่ไว้เพื่อดูความโค้ง ไม่ใช่โปรไฟล์แก้ภาพ</p>
+<p>จำลองด้วยค่า % ที่มุมภาพตามแบบจำลองแนวรัศมี เส้นประคือกรอบเดิม ระยะเลื่อนคิดที่ภาพ 6000 × 4000 px ก่อนขยาย ค่าจริงแต่ละตำแหน่งต้องใช้โปรไฟล์เลนส์</p>
 <div class="status"></div><div class="out"></div><noscript>เปิด JavaScript เพื่อดูภาพจำลอง</noscript>
 <script>(()=>{
 const box=document.currentScript.parentElement,rows=[{"model": "Canon FL 50mm f/1.4 II", "mount": "Canon FL", "focal": "50 mm", "full": null, "crop": null, "fullT": null, "cropT": null, "method": null, "source": null, "note": null}],find=q=>box.querySelector(q)
@@ -68,7 +68,7 @@ const esc=x=>String(x??'-').replaceAll('&','&amp;').replaceAll('<','&lt;').repla
 function grid(v,color,factor,ref){
  const k=v*factor/100
  if(!(k>-.333&&k<1))return '<p>ลดระดับการขยายเพื่อดูภาพ</p>'
- const point=(x,y)=>{let scale=(1+k*(x*x+y*y)/46800)/(1+k);return (220+x*scale).toFixed(2)+' '+(150+y*scale).toFixed(2)}
+ const point=(x,y)=>{let scale=1+k*(x*x+y*y)/46800;return (220+x*scale).toFixed(5)+' '+(150+y*scale).toFixed(5)}
  let paths=['',''],base=''
  for(let vertical of [true,false]){
   const m=vertical?180:120,n=vertical?120:180
@@ -78,7 +78,7 @@ function grid(v,color,factor,ref){
    for(let j=-n;j<=n;j+=6)paths[q]+=(j===-n?'M':'L')+(vertical?point(i,j):point(j,i))
   }
  }
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="ภาพจำลอง '+v+'% ขยาย '+factor+' เท่า" fill="none" stroke-linejoin="round"><rect width="440" height="300" rx="12" fill="#f4f8fa"/>'+(ref?'<path d="'+base+'" stroke="#8296aa" stroke-dasharray="4 4" stroke-width="1.25"/>':'')+'<path d="'+paths[0]+'" stroke="'+color+'" stroke-width="1.55"/><path d="'+paths[1]+'" stroke="'+color+'" stroke-width="3"/><circle cx="220" cy="150" r="4" fill="'+color+'"/></svg>'
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -8 460 316" role="img" aria-label="ภาพจำลอง '+v+'% ขยาย '+factor+' เท่า" fill="none" stroke-linejoin="round"><rect width="440" height="300" rx="12" fill="#f4f8fa"/>'+(ref?'<path d="'+base+'" stroke="#8296aa" stroke-dasharray="4 4" stroke-width="1.25"/>':'')+'<path d="'+paths[0]+'" stroke="'+color+'" stroke-width="1.55"/><path d="'+paths[1]+'" stroke="'+color+'" stroke-width="3"/><circle cx="220" cy="150" r="4" fill="'+color+'"/></svg><div style="font-size:14px;color:#30465a;margin:5px 0">มุมภาพเลื่อน '+(Math.abs(v)*Math.hypot(3000,2000)/100).toFixed(2)+' px '+(v<0?'เข้าหาศูนย์กลาง':v>0?'ออกจากศูนย์กลาง':'')+' · ก่อนขยาย</div>'
 }
 function caption(v){return (v<0?'ภาพป่อง':v>0?'ภาพเว้า':'เส้นตรง')+'　'+(v>0?'+':'')+v.toFixed(2)+'%'}
 function projection(r){
