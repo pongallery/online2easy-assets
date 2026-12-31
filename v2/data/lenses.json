@@ -135,6 +135,856 @@
       "aperture": "f/2.8",
       "source": "https://www.tamron.com/jp/consumer/lenses/data/af-lens/272e.html",
       "focus": "AF"
+    },
+    {
+      "model": "XF8mmF3.5 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "8 mm",
+      "aperture": "f/3.5",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF14mmF2.8 R",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "14 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF16mmF1.4 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "16 mm",
+      "aperture": "f/1.4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF16mmF2.8 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "16 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF18mmF1.4 R LM WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "18 mm",
+      "aperture": "f/1.4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF18mmF2 R",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "18 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF23mmF1.4 R LM WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "23 mm",
+      "aperture": "f/1.4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF23mmF2 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "23 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF23mmF2.8 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "23 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF27mmF2.8 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "27 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF30mmF2.8 R LM WR Macro",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "30 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF33mmF1.4 R LM WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "33 mm",
+      "aperture": "f/1.4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF35mmF1.4 R",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "35 mm",
+      "aperture": "f/1.4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF35mmF2 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "35 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF50mmF1.0 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "50 mm",
+      "aperture": "f/1.0",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF50mmF2 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "50 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF56mmF1.2 R WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "56 mm",
+      "aperture": "f/1.2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF60mmF2.4 R Macro",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "60 mm",
+      "aperture": "f/2.4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF80mmF2.8 R LM OIS WR Macro",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "80 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF90mmF2 R LM WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "90 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF200mmF2 R LM OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "200 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF500mmF5.6 R LM OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "500 mm",
+      "aperture": "f/5.6",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XC35mmF2",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "35 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF8-16mmF2.8 R LM WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "8-16 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF10-24mmF4 R OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "10-24 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF16-50mmF2.8-4.8 R LM WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "16-50 mm",
+      "aperture": "f/2.8-4.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF16-55mmF2.8 R LM WR II",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "16-55 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF16-80mmF4 R OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "16-80 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF18-120mmF4 LM PZ WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "18-120 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF18-135mmF3.5-5.6 R LM OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "18-135 mm",
+      "aperture": "f/3.5-5.6",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF50-140mmF2.8 R LM OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "50-140 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF55-200mmF3.5-4.8 R LM OIS",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "55-200 mm",
+      "aperture": "f/3.5-4.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF70-300mmF4-5.6 R LM OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "70-300 mm",
+      "aperture": "f/4-5.6",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF100-400mmF4.5-5.6 R LM OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "100-400 mm",
+      "aperture": "f/4.5-5.6",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XF150-600mmF5.6-8 R LM OIS WR",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "150-600 mm",
+      "aperture": "f/5.6-8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XC13-33mmF3.5-6.3 OIS",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "13-33 mm",
+      "aperture": "f/3.5-6.3",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XC15-45mmF3.5-5.6 OIS PZ",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "15-45 mm",
+      "aperture": "f/3.5-5.6",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "XC50-230mmF4.5-6.7 OIS II",
+      "brand": "Fujifilm",
+      "mount": "Fujifilm X",
+      "source": "https://www.fujifilm-x.com/global/products/lenses/",
+      "focal": "50-230 mm",
+      "aperture": "f/4.5-6.7",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 14-24mm f/2.8 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "14-24 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 17-28mm f/2.8",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "17-28 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 28-75mm f/2.8",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "28-75 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 70-180mm f/2.8",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "70-180 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 14-30mm f/4 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "14-30 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 24-70mm f/4 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "24-70 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 24-120mm f/4 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "24-120 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z DX 24mm f/1.7",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "24 mm",
+      "aperture": "f/1.7",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 26mm f/2.8",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "26 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 28mm f/2.8",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "28 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 40mm f/2",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "40 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 35mm f/1.2 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "35 mm",
+      "aperture": "f/1.2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 50mm f/1.2 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "50 mm",
+      "aperture": "f/1.2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 85mm f/1.2 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "85 mm",
+      "aperture": "f/1.2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 35mm f/1.4",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "35 mm",
+      "aperture": "f/1.4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 50mm f/1.4",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "50 mm",
+      "aperture": "f/1.4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 20mm f/1.8 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "20 mm",
+      "aperture": "f/1.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 24mm f/1.8 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "24 mm",
+      "aperture": "f/1.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 35mm f/1.8 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "35 mm",
+      "aperture": "f/1.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 50mm f/1.8 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "50 mm",
+      "aperture": "f/1.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 85mm f/1.8 S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "85 mm",
+      "aperture": "f/1.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 135mm f/1.8 S Plena",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "135 mm",
+      "aperture": "f/1.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 400mm f/2.8 TC VR S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "400 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 400mm f/4.5 VR S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "400 mm",
+      "aperture": "f/4.5",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 600mm f/4 TC VR S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "600 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 600mm f/6.3 VR S PF",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "600 mm",
+      "aperture": "f/6.3",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 800mm f/6.3 VR S PF",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "800 mm",
+      "aperture": "f/6.3",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 70-200mm f/2.8 VR S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "70-200 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 100-400mm f/4.5-5.6 VR S",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "100-400 mm",
+      "aperture": "f/4.5-5.6",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+      "brand": "Nikon",
+      "mount": "Nikon Z",
+      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "focal": "180-600 mm",
+      "aperture": "f/5.6-6.3",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 24-105mm f/4 L IS USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "24-105 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 28-70mm f/2 L USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "28-70 mm",
+      "aperture": "f/2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 35mm f/1.8 MACRO IS STM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "35 mm",
+      "aperture": "f/1.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 50mm f/1.2 L USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "50 mm",
+      "aperture": "f/1.2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 85mm f/1.2 L USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "85 mm",
+      "aperture": "f/1.2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 85mm f/1.2 L USM DS",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "85 mm",
+      "aperture": "f/1.2",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 24-240mm f/4-6.3 IS USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "24-240 mm",
+      "aperture": "f/4-6.3",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 15-35mm f/2.8 L IS USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "15-35 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 24-70mm f/2.8 L IS USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "24-70 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 70-200mm f/2.8 L IS USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "70-200 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 10-20mm f/4 L IS STM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "10-20 mm",
+      "aperture": "f/4",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 24-105mm f/2.8 L IS USM Z",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "24-105 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 85mm f/2.0 MACRO IS STM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "85 mm",
+      "aperture": "f/2.0",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 600mm f/11 IS STM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "600 mm",
+      "aperture": "f/11",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 800mm f/11 IS STM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "800 mm",
+      "aperture": "f/11",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 100mm f/2.8 L IS USM MACRO",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "100 mm",
+      "aperture": "f/2.8",
+      "focus": "AF",
+      "verification": "reference-linked"
+    },
+    {
+      "model": "RF 100-400mm f/5.6-8 IS USM",
+      "brand": "Canon",
+      "mount": "Canon RF",
+      "source": "https://en.wikipedia.org/wiki/Canon_RF_lens_mount",
+      "focal": "100-400 mm",
+      "aperture": "f/5.6-8",
+      "focus": "AF",
+      "verification": "reference-linked"
     }
   ]
 }

@@ -1,4 +1,363 @@
 {
   "schemaVersion": 1,
-  "records": {}
+  "records": {
+    "Canon EF 40mm f/2.8 STM": {
+      "bench": {
+        "method": "LensTip",
+        "crop": -0.41,
+        "full": -0.72,
+        "sharp": "34 lp/mm กลางภาพ f/2.8 · EOS 1Ds III",
+        "res": "https://www.lenstip.com/343.4-Lens_review-Canon_EF_40_mm_f_2.8_STM_Image_resolution.html",
+        "source": "https://www.lenstip.com/343.6-Lens_review-Canon_EF_40_mm_f_2.8_STM_Distortion.html"
+      }
+    },
+    "Canon EF 50mm f/1.8 II": {
+      "bench": {
+        "method": "LensTip",
+        "crop": -0.39,
+        "full": -1.28,
+        "sharp": "46 lp/mm กลางภาพ f/4 · EOS 5D III",
+        "res": "https://www.lenstip.com/424.4-Lens_review-__Image_resolution.html",
+        "source": "https://www.lenstip.com/424.6-Lens_review-Canon_EF_50_mm_f_1.8_II_Distortion.html"
+      }
+    },
+    "Canon EF 50mm f/1.8 STM": {
+      "bench": {
+        "method": "LensTip",
+        "crop": -0.41,
+        "full": -1.31,
+        "sharp": "22.5 lp/mm ขอบฟูลเฟรม f/1.8 · EOS 5D III",
+        "res": "https://www.lenstip.com/444.4-Lens_review-Canon_EF_50_mm_f_1.8_STM_Image_resolution.html",
+        "source": "https://www.lenstip.com/444.6-Lens_review-Canon_EF_50_mm_f_1.8_STM_Distortion.html"
+      }
+    },
+    "Canon EF 85mm f/1.8 USM": {
+      "bench": {
+        "method": "LensTip",
+        "crop": 0.08,
+        "full": 0.61,
+        "sharp": "42 lp/mm กลางภาพช่วง f/4–8 · EOS 1Ds III",
+        "res": "https://www.lenstip.com/291.4-Lens_review-Canon_EF_85_mm_f_1.8_USM_Image_resolution.html",
+        "source": "https://www.lenstip.com/291.6-Lens_review-Canon_EF_85_mm_f_1.8_USM_Distortion.html"
+      }
+    },
+    "Nikon AF-S DX NIKKOR 35mm f/1.8G": {
+      "bench": {
+        "crop": -1.94,
+        "full": null,
+        "source": "https://www.lenstip.com/157.6-Lens_review-Nikon_Nikkor_AF-S_DX_35_mm_f_1.8G_Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Nikon AF-S NIKKOR 50mm f/1.8G": {
+      "bench": {
+        "method": "LensTip",
+        "crop": -0.49,
+        "full": -1.18,
+        "source": "https://www.lenstip.com/444.6-Lens_review-Canon_EF_50_mm_f_1.8_STM_Distortion.html"
+      }
+    },
+    "Nikon AF-S NIKKOR 85mm f/1.8G": {
+      "bench": {
+        "crop": 0.11,
+        "full": 0.33,
+        "source": "https://www.lenstip.com/333.6-Lens_review-Nikon_Nikkor_AF-S_85_mm_f_1.8G__Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Fujifilm XF14mmF2.8 R": {
+      "bench": {
+        "crop": -0.23,
+        "full": null,
+        "source": "https://www.lenstip.com/387.6-Lens_review-Fujifilm_Fujinon_XF_14_mm_f_2.8_R_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF16mmF1.4 R WR": {
+      "bench": {
+        "crop": -0.87,
+        "full": null,
+        "source": "https://www.lenstip.com/449.6-Lens_review-Fujifilm_Fujinon_XF_16_mm_f_1.4_R_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF16mmF2.8 R WR": {
+      "bench": {
+        "crop": -7.73,
+        "full": null,
+        "source": "https://www.lenstip.com/563.6-Lens_review-__Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF18mmF1.4 R LM WR": {
+      "bench": {
+        "crop": -0.27,
+        "full": null,
+        "source": "https://www.lenstip.com/611.6-Lens_review-Fujifilm_Fujinon_XF_18_mm_f_1.4_R_LM_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF18mmF2 R": {
+      "bench": {
+        "crop": -5.28,
+        "full": null,
+        "source": "https://www.lenstip.com/349.6-Lens_review-Fujifilm_Fujinon_XF_18_mm_f_2_R_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF23mmF1.4 R LM WR": {
+      "bench": {
+        "crop": -3.49,
+        "full": null,
+        "source": "https://www.lenstip.com/628.6-Lens_review-Fujifilm_Fujinon_XF_23_mm_f_1.4_R_LM_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF23mmF2 R WR": {
+      "bench": {
+        "crop": 0.05,
+        "full": null,
+        "source": "https://www.lenstip.com/489.6-Lens_review-Fujifilm_Fujinon_XF_23_mm_f_2_R_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF33mmF1.4 R LM WR": {
+      "bench": {
+        "crop": 1.08,
+        "full": null,
+        "source": "https://www.lenstip.com/622.6-Lens_review-__Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF35mmF1.4 R": {
+      "bench": {
+        "crop": -0.55,
+        "full": null,
+        "source": "https://www.lenstip.com/348.6-Lens_review-__Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Fujifilm XF35mmF2 R WR": {
+      "bench": {
+        "crop": -3.49,
+        "full": null,
+        "source": "https://www.lenstip.com/456.6-Lens_review-Fujifilm_Fujinon_XF_35_mm_f_2_R_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF50mmF1.0 R WR": {
+      "bench": {
+        "crop": 0.81,
+        "full": null,
+        "source": "https://www.lenstip.com/596.6-Lens_review-Fujifilm_Fujinon_XF_50_mm_f_1.0_R_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF50mmF2 R WR": {
+      "bench": {
+        "crop": 1.49,
+        "full": null,
+        "source": "https://www.lenstip.com/499.6-Lens_review-Fujifilm_Fujinon_XF_50_mm_f_2_R_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF80mmF2.8 R LM OIS WR Macro": {
+      "bench": {
+        "crop": 0.79,
+        "full": null,
+        "source": "https://www.lenstip.com/519.6-Lens_review-Fujifilm_Fujinon_XF_80_mm_f_2.8_LM_OIS_WR_Macro_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF90mmF2 R LM WR": {
+      "bench": {
+        "crop": 0.48,
+        "full": null,
+        "source": "https://www.lenstip.com/446.6-Lens_review-Fujifilm_Fujinon_XF_90_mm_f_2_R_LM_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XC35mmF2": {
+      "bench": {
+        "crop": -4.29,
+        "full": null,
+        "source": "https://www.lenstip.com/583.6-Lens_review-Fujifilm_Fujinon_XC_35_mm_f_2_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW"
+      }
+    },
+    "Fujifilm XF16-80mmF4 R OIS WR": {
+      "bench": {
+        "crop": -6.39,
+        "full": null,
+        "cropT": 3.06,
+        "source": "https://www.lenstip.com/571.6-Lens_review-Fujifilm_Fujinon_XF_16-80_mm_f_4_R_OIS_WR_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW • สองแถวแรกที่ระยะกว้าง"
+      }
+    },
+    "Fujifilm XF50-140mmF2.8 R LM OIS WR": {
+      "bench": {
+        "crop": 0.51,
+        "full": null,
+        "cropT": 1.95,
+        "source": "https://www.lenstip.com/421.6-Lens_review-Fujifilm_Fujinon_XF_50-140_mm_f_2.8_R_LM_OIS_WR__Distortion.html",
+        "method": "LensTip",
+        "note": "RAW • สองแถวแรกที่ระยะกว้าง"
+      }
+    },
+    "Fujifilm XF70-300mmF4-5.6 R LM OIS WR": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/fujifilm/fujinon-fujifilm-xf-70-300mm-f-4-5-6-r-lm-ois-wr-review/",
+        "note": "โดยประมาณ • RAW 70 mm • สองแถวแรกที่ระยะกว้าง",
+        "crop": 2.7
+      }
+    },
+    "Fujifilm XC15-45mmF3.5-5.6 OIS PZ": {
+      "bench": {
+        "crop": -6.7,
+        "full": null,
+        "cropT": 2.89,
+        "source": "https://www.lenstip.com/552.6-Lens_review-Fujifilm_Fujinon_XC_15-45_mm_f_3.5-5.6_OIS_PZ_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW • สองแถวแรกที่ระยะกว้าง"
+      }
+    },
+    "Nikon NIKKOR Z 14-30mm f/4 S": {
+      "bench": {
+        "crop": -2.84,
+        "full": -7.04,
+        "cropT": 1.6,
+        "fullT": 3.72,
+        "source": "https://www.lenstip.com/599.6-Lens_review-Nikon_Nikkor_Z_14-30_mm_f_4_S_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW • สองแถวแรกที่ระยะกว้าง"
+      }
+    },
+    "Nikon NIKKOR Z 24-70mm f/4 S": {
+      "bench": {
+        "crop": -3.25,
+        "full": -5.28,
+        "cropT": 1.74,
+        "fullT": 3.95,
+        "source": "https://www.lenstip.com/585.6-Lens_review-Nikon_Nikkor_Z_24-70_mm_f_4_S_Distortion.html",
+        "method": "LensTip",
+        "note": "RAW • สองแถวแรกที่ระยะกว้าง"
+      }
+    },
+    "Nikon NIKKOR Z 40mm f/2": {
+      "bench": {
+        "crop": -0.15,
+        "full": -0.82,
+        "source": "https://www.lenstip.com/620.6-Lens_review-Nikon_Nikkor_Z_40_mm_f_2.0_Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Nikon NIKKOR Z 50mm f/1.2 S": {
+      "bench": {
+        "crop": -0.08,
+        "full": 0.06,
+        "source": "https://www.lenstip.com/609.6-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.2_S_Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Nikon NIKKOR Z 20mm f/1.8 S": {
+      "bench": {
+        "crop": -1.14,
+        "full": -2.1,
+        "source": "https://www.lenstip.com/587.6-Lens_review-Nikon_Nikkor_Z_20_mm_f_1.8_S_Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Nikon NIKKOR Z 24mm f/1.8 S": {
+      "bench": {
+        "crop": -1.12,
+        "full": -2.07,
+        "source": "https://www.lenstip.com/581.6-Lens_review-__Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Nikon NIKKOR Z 35mm f/1.8 S": {
+      "bench": {
+        "crop": -0.43,
+        "full": -1.28,
+        "source": "https://www.lenstip.com/576.6-Lens_review-Nikon_Nikkor_Z_35_mm_f_1.8_S_Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Nikon NIKKOR Z 50mm f/1.8 S": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/nikon/nikon-z/nikkor-z-50mm-f-1-8-s/",
+        "note": "โดยประมาณ • ก่อนแก้ความบิดเบี้ยว",
+        "full": -0.7
+      }
+    },
+    "Nikon NIKKOR Z 85mm f/1.8 S": {
+      "bench": {
+        "crop": 0.29,
+        "full": 0.47,
+        "source": "https://www.lenstip.com/579.6-Lens_review-Nikon_Nikkor_Z_85_mm_f_1.8_S_Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip"
+      }
+    },
+    "Nikon NIKKOR Z 70-200mm f/2.8 VR S": {
+      "bench": {
+        "crop": -0.09,
+        "full": -0.33,
+        "cropT": 0.88,
+        "fullT": 1.98,
+        "source": "https://www.lenstip.com/616.6-Lens_review-Nikon_Nikkor_Z_70-200_mm_f_2.8_VR_S_Distortion.html",
+        "method": "LensTip",
+        "note": "ตามวิธีของ LensTip • สองแถวแรกที่ระยะกว้าง"
+      }
+    },
+    "Canon RF 35mm f/1.8 MACRO IS STM": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf-35mm-f-1-8-stm-is-macro-review/",
+        "note": "โดยประมาณ • ก่อนแก้ความบิดเบี้ยว",
+        "full": -1
+      }
+    },
+    "Canon RF 50mm f/1.2 L USM": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf/canon-rf-50mm-f-1-2-usm-l-review/",
+        "note": "โดยประมาณ • ก่อนแก้ความบิดเบี้ยว",
+        "full": -0.2
+      }
+    },
+    "Canon RF 15-35mm f/2.8 L IS USM": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf-15-35mm-f-2-8-usm-l-is-review-30mp/",
+        "note": "โดยประมาณ • 15 mm • สองแถวแรกที่ระยะกว้าง",
+        "full": -2.8
+      }
+    }
+  }
 }
