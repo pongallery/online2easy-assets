@@ -12,7 +12,7 @@
   "sha256": {
     "gearlab/advanced.html": "28b332c5f7b7a592f86a6c0a72239c1ee7b94e6001d123e1380b40a77d51a129",
     "gearlab/article-links.json": "2a7db1de219c993a2a6959d75d1d203ec141b64bbfe633e4d5d0a0decd2d96d4",
-    "gearlab/cameras.html": "a597100f0f7e4ddfcfd22f129dd80c60846c9e4c166bfbe590f0a7e6a04d063c",
+    "gearlab/cameras.html": "626c549f12b9723fbfa79b5ac84e0570ca64183218f7f11ada440d34d2c53d19",
     "gearlab/choose-camera.html": "65f5b5f5c2a320212f68538d7ce7078c79766ec7f5fc26fe7d3b9f9f92906d62",
     "gearlab/collections/camera-brand-canon.html": "f8bbd8218d5477d5f9765a952021d0e95c633663425c20570176efd26b358f65",
     "gearlab/collections/camera-brand-fujifilm.html": "62443a8e26963730bf1426252401dbf5c30136f8b5afce4dee913414355b0838",
@@ -131,7 +131,7 @@
     "gearlab/finder.js": "58324cc0bfe15695cc198ee3e7b8e16bac70cf00ebb97563a1d744082cb9b98a",
     "gearlab/index.html": "776ca4c57ad45d77ce88df9d0699962389de907112c17dab32e57cdb1281fbb7",
     "gearlab/kit.html": "6e16b1000a951427ff11fa27937a0bcccd59a7d44e9bce0a702d86c10ac4e8ed",
-    "gearlab/lenses.html": "0ba59f10001fd06c308f0a06df4b9268f3d9c6ec9921cdca8538a4b661a731bc",
+    "gearlab/lenses.html": "274ce6a337ab53efb00874dc6fa4ef941bae9a24e71704e7d88455b78e8c6c72",
     "gearlab/manager.html": "40dd9431ea76782a9bd9ebc39c0933c8bd98efa228d6416e30b5ce86429165fc",
     "gearlab/manager.js": "5875dc27b24b99accce1f73e326d4a568316ed59f076d24daf0116b4385075c7",
     "gearlab/models/camera/canon-eos-1000d.html": "5a172912ae5a02d9a5d3e693444f4cf7bdeeb8e0fb318a61792f3b7d886c3138",
