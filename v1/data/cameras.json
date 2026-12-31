@@ -70,6 +70,12 @@
           "คลิปจากบทความ รีวิวกล้อง Canon 600D ยังน่าใช้ไหม ในปี 2025",
           "https://www.youtube.com/watch?v=fVbFRheWnxQ"
         ]
+      ],
+      "gearArticles": [
+        [
+          "รีวิว Canon 600D ในปี 2025 และข้อแตกต่างจาก 550D กับ 650D",
+          "https://online2hobby.blogspot.com/2024/12/canon-600d-2025.html"
+        ]
       ]
     },
     {
@@ -712,7 +718,14 @@
       "year": 2012,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-Pro1",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        139.5,
+        81.8,
+        23.6,
+        15.6,
+        "https://www.fujifilm.com.hk/downloadandsupport/pdf/index/x/fujifilm_x-pro1.pdf#page=129"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -724,7 +737,14 @@
       "year": 2016,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-Pro2",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        140.5,
+        82.8,
+        23.5,
+        15.6,
+        "https://fujifilm-dsc.com/en-int/manual/x-pro2_v31/appendix/spec/index.html"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -755,7 +775,14 @@
       "year": 2012,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-E1",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        129,
+        74.9,
+        23.6,
+        15.6,
+        "https://www.fujifilm.com.hk/downloadandsupport/pdf/index/x/fujifilm_x-e1.pdf#page=130"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -767,7 +794,14 @@
       "year": 2013,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-E2",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        129,
+        74.9,
+        23.6,
+        15.6,
+        "https://www.fujifilm.com.hk/products/digital_cameras/x/fujifilm_x_e2/pdf/index/x_e2_catalogue_01.pdf#page=9"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -779,7 +813,14 @@
       "year": 2016,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-E2s",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        129,
+        74.9,
+        23.6,
+        15.6,
+        "https://fujifilm-dsc.com/en-int/manual/x-e2s/appendix/spec/index.html"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -791,7 +832,14 @@
       "year": 2017,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-E3",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        121.3,
+        73.9,
+        23.5,
+        15.6,
+        "https://app.fujifilm-dsc.com/en-int/manual/x-e3/technical_notes/spec/index.html"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -841,7 +889,14 @@
       "year": 2014,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-T1",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        129,
+        89.8,
+        23.6,
+        15.6,
+        "https://www.fujifilm.com.hk/downloadandsupport/pdf/index/x/user%20manuel_zht_01.pdf#page=144"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -929,7 +984,14 @@
       "year": 2017,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-T20",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        118.4,
+        82.8,
+        23.6,
+        15.6,
+        "https://app.fujifilm-dsc.com/en-int/manual/x-t20/technical_notes/spec/index.html"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -998,7 +1060,14 @@
       "year": 2018,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-H1",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        139.8,
+        97.3,
+        23.5,
+        15.6,
+        "https://dl.fujifilm-x.com/global/products/cameras/x-h1/pdf/x_h1_catalogue_01.pdf#page=20"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -1048,7 +1117,14 @@
       "year": 2020,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-S10",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126,
+        85.1,
+        23.5,
+        15.6,
+        "https://app.fujifilm-dsc.com/en-int/manual/x-s10/technical_notes/spec/index.html"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -1079,7 +1155,14 @@
       "year": 2013,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-M1",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        116.9,
+        66.5,
+        23.6,
+        15.6,
+        "https://www.fujifilm.com.hk/downloadandsupport/pdf/index/x/3900_X-M1%20user_manuel.pdf#page=141"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -1110,7 +1193,14 @@
       "year": 2013,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-A1",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        116.9,
+        66.5,
+        23.6,
+        15.6,
+        "https://dl.fujifilm-x.com/support/manual/x/fujifilm_xa1_manual_ko.pdf#page=141"
+      ]
     },
     {
       "brand": "Nikon",
@@ -1157,7 +1247,14 @@
       "mount": "Nikon Z",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        134,
+        100.5,
+        35.9,
+        23.9,
+        "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html"
+      ]
     },
     {
       "brand": "Nikon",
@@ -1168,7 +1265,14 @@
       "mount": "Nikon Z",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        134,
+        100.5,
+        35.9,
+        23.9,
+        "https://onlinemanual.nikonimglib.com/z7_z6/en/14_technical_notes_06.html"
+      ]
     },
     {
       "brand": "Nikon",
@@ -1197,7 +1301,14 @@
       "mount": "Nikon Z",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        134,
+        100.5,
+        35.9,
+        23.9,
+        "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html"
+      ]
     },
     {
       "brand": "Nikon",
@@ -1208,7 +1319,14 @@
       "mount": "Nikon Z",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        134,
+        100.5,
+        35.9,
+        23.9,
+        "https://onlinemanual.nikonimglib.com/z7_z6/en/14_technical_notes_06.html"
+      ]
     },
     {
       "brand": "Nikon",
@@ -1219,7 +1337,14 @@
       "mount": "Nikon Z",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        134,
+        100.5,
+        35.9,
+        23.9,
+        "https://onlinemanual.nikonimglib.com/z5/en/15_technical_notes_08.html"
+      ]
     },
     {
       "brand": "Nikon",
@@ -1248,7 +1373,14 @@
       "mount": "Nikon Z",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        128,
+        73.5,
+        23.5,
+        15.7,
+        "https://onlinemanual.nikonimglib.com/z30/en/15-08.html"
+      ]
     },
     {
       "brand": "Sony",
@@ -1259,7 +1391,14 @@
       "mount": "Sony E",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        128,
+        90.9,
+        23.2,
+        15.4,
+        "https://www.bhphotovideo.com/lit_files/91948.pdf#page=84"
+      ]
     },
     {
       "brand": "Sony",
@@ -1270,7 +1409,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        94.4,
+        35.8,
+        23.9,
+        "https://www.sony.co.uk/electronics/support/e-mount-body-ilce-7-series/ilce-7/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1281,7 +1427,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        94.4,
+        35.9,
+        24,
+        "https://www.sony.co.uk/electronics/support/e-mount-body-ilce7-series/ilce-7r/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1292,7 +1445,14 @@
       "mount": "Sony E",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        109.6,
+        62.8,
+        23.2,
+        15.4,
+        "https://www.sony.ie/electronics/interchangeable-lens-cameras/ilce-5000-kit/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1303,7 +1463,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        94.4,
+        35.6,
+        23.8,
+        "https://www.sony.co.th/en/electronics/support/e-mount-body-ilce7-series/ilce-7s/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1314,7 +1481,14 @@
       "mount": "Sony E",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        109.6,
+        62.8,
+        23.5,
+        15.6,
+        "https://www.sony.co.uk/electronics/support/e-mount-body-ilce-5000-series/ilce-5100/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1325,7 +1499,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        95.7,
+        35.8,
+        23.9,
+        "https://www.sony-asia.com/electronics/interchangeable-lens-cameras/ilce-7m2-body-kit/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1336,7 +1517,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        95.7,
+        35.9,
+        24,
+        "https://www.sony.co.uk/electronics/support/e-mount-body-ilce-7-series/ilce-7rm2/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1347,7 +1535,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        95.7,
+        35.6,
+        23.8,
+        "https://www.sony.co.in/electronics/support/e-mount-body-ilce-7-series/ilce-7sm2/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1358,7 +1553,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        128.9,
+        96.9,
+        35.6,
+        23.8,
+        "https://www.sony.com/electronics/support/e-mount-body-ilce-7sm3-series/ilce-7sm3/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1369,7 +1571,14 @@
       "mount": "Sony E",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        120,
+        66.9,
+        23.5,
+        15.6,
+        "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1380,7 +1589,14 @@
       "mount": "Sony E",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        120,
+        66.9,
+        23.5,
+        15.6,
+        "https://www.sony.com/electronics/support/e-mount-body/ilce-6500/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1391,7 +1607,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        95.6,
+        35.6,
+        23.8,
+        "https://www.sony.com/electronics/support/e-mount-body-ilce-9-series/ilce-9/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1402,7 +1625,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        95.6,
+        35.9,
+        24,
+        "https://www.sony.com/en-lb/electronics/interchangeable-lens-cameras/ilce-7rm3/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1413,7 +1643,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.9,
+        95.6,
+        35.6,
+        23.8,
+        "https://www.sony.co.uk/electronics/support/e-mount-body-ilce-7-series/ilce-7m3/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1424,7 +1661,14 @@
       "mount": "Sony E",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        120,
+        66.9,
+        23.5,
+        15.6,
+        "https://www.sony.co.uk/electronics/support/e-mount-body-ilce-6000-series/ilce-6400/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1435,7 +1679,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        128.9,
+        96.4,
+        35.7,
+        23.8,
+        "https://www.sony.com/en-cm/electronics/interchangeable-lens-cameras/ilce-7rm4/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1446,7 +1697,14 @@
       "mount": "Sony E",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        120,
+        66.9,
+        23.5,
+        15.6,
+        "https://www.sony.com.tw/en/electronics/interchangeable-lens-cameras/ilce-6100/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1457,7 +1715,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        128.9,
+        96.4,
+        35.6,
+        23.8,
+        "https://businesssolutions-support.sony.eu/productcatalogue/pdfs/ilce-9m2.pdf#page=1"
+      ]
     },
     {
       "brand": "Sony",
@@ -1468,7 +1733,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        124,
+        71.1,
+        35.6,
+        23.8,
+        "https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7c/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1479,7 +1751,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        128.9,
+        96.9,
+        35.9,
+        24,
+        "https://www.sony.co.uk/electronics/support/e-mount-body-ilce-1-series/ilce-1/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1490,7 +1769,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        131.3,
+        96.4,
+        35.9,
+        23.9,
+        "https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7m4/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1501,7 +1787,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        131.3,
+        96.9,
+        35.7,
+        23.8,
+        "https://www.sony.co.uk/electronics/support/e-mount-body-ilce-7-series/ilce-7rm5/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1512,7 +1805,14 @@
       "mount": "Sony E",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        122,
+        69,
+        23.3,
+        15.5,
+        "https://www.sony-asia.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6700/specifications"
+      ]
     },
     {
       "brand": "Sony",
@@ -1523,7 +1823,14 @@
       "mount": "Sony E",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        124,
+        71.1,
+        35.9,
+        23.9,
+        "https://businesssolutions-support.sony.eu/productcatalogue/pdfs/ilce-7cm2.pdf#page=1"
+      ]
     }
   ]
 }

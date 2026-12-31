@@ -389,6 +389,61 @@
         "res": "https://www.lenstip.com/677.4-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.4__Image_resolution.html",
         "full": -0.48
       }
+    },
+    "Nikon NIKKOR Z 135mm f/1.8 S Plena": {
+      "bench": {
+        "source": "https://www.lenstip.com/691.6-Lens_review-Nikon_Nikkor_Z_135_mm_f_1.8_S_Plena_Distortion_and_field_of_view.html",
+        "method": "LensTip",
+        "sharp": "92.4 lp/mm กลางภาพ f/2.8 · Nikon Z7",
+        "res": "https://www.lenstip.com/691.4-Lens_review-Nikon_Nikkor_Z_135_mm_f_1.8_S_Plena_Image_resolution.html",
+        "note": "APS-C และฟูลเฟรม",
+        "crop": 0.4,
+        "full": 0.83
+      }
+    },
+    "Nikon NIKKOR Z 35mm f/1.2 S": {
+      "bench": {
+        "source": "https://www.lenstip.com/719.6-Lens_review-Nikon_Nikkor_Z_35_mm_f_1.2_S_Distortion_and_field_of_view.html",
+        "method": "LensTip",
+        "sharp": "92.2 lp/mm กลางภาพ f/2.8 · Nikon Z8",
+        "res": "https://www.lenstip.com/719.4-Lens_review-Nikon_Nikkor_Z_35_mm_f_1.2_S_Image_resolution.html",
+        "note": "APS-C และฟูลเฟรม มีความบิดเบี้ยวแบบคลื่นเล็กน้อย",
+        "crop": -0.97,
+        "full": -1.45
+      }
+    },
+    "Nikon NIKKOR Z 35mm f/1.4": {
+      "bench": {
+        "source": "https://www.lenstip.com/679.6-Lens_review-Nikon_Nikkor_Z_35_mm_f_1.4__Distortion_and_field_of_view.html",
+        "method": "LensTip",
+        "sharp": "สูงสุด 72 lp/mm กลางภาพ · Nikon Z7",
+        "res": "https://www.lenstip.com/679.4-Lens_review-Nikon_Nikkor_Z_35_mm_f_1.4__Image_resolution.html",
+        "note": "RAW ก่อนแก้ความบิดเบี้ยว",
+        "crop": -2.3,
+        "full": -5.31
+      }
+    },
+    "Nikon NIKKOR Z 26mm f/2.8": {
+      "bench": {
+        "source": "https://www.lenstip.com/649.6-Lens_review-Nikon_Nikkor_Z_26_mm_f_2.8_Distortion_and_field_of_view.html",
+        "method": "LensTip",
+        "sharp": "มากกว่า 78 lp/mm กลางภาพ f/2.8 · Nikon Z7",
+        "res": "https://www.lenstip.com/649.4-Lens_review-Nikon_Nikkor_Z_26_mm_f_2.8_Image_resolution.html",
+        "note": "RAW ก่อนแก้ความบิดเบี้ยว",
+        "crop": -2.62,
+        "full": -5.15
+      }
+    },
+    "Fujifilm XF8-16mmF2.8 R LM WR": {
+      "bench": {
+        "source": "https://www.lenstip.com/546.6-Lens_review-Fujifilm_Fujinon_XF_8-16_mm_f_2.8_R_LM_WR_Distortion_and_field_of_view.html",
+        "method": "LensTip",
+        "sharp": "เกือบ 70 lp/mm กลางภาพ f/2.8 ทุกช่วงซูม · X-T2",
+        "res": "https://www.lenstip.com/546.4-Lens_review-Fujifilm_Fujinon_XF_8-16_mm_f_2.8_R_LM_WR_Image_resolution.html",
+        "note": "RAW ที่ 8 และ 16 มม. ก่อนแก้ความบิดเบี้ยว",
+        "crop": -8.41,
+        "cropT": 2.71
+      }
     }
   }
 }
