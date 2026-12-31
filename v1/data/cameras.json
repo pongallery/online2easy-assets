@@ -1117,22 +1117,36 @@
       "model": "Z9",
       "year": 2021,
       "mp": 45.7,
-      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "source": "https://onlinemanual.nikonimglib.com/z9/en/specifications_348.html",
       "mount": "Nikon Z",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        149,
+        149.5,
+        35.9,
+        23.9,
+        "https://onlinemanual.nikonimglib.com/z9/en/specifications_348.html"
+      ]
     },
     {
       "brand": "Nikon",
       "model": "Z8",
       "year": 2023,
       "mp": 45.7,
-      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "source": "https://onlinemanual.nikonimglib.com/z8/en/specifications_378.html",
       "mount": "Nikon Z",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        144,
+        118.5,
+        35.9,
+        23.9,
+        "https://onlinemanual.nikonimglib.com/z8/en/specifications_378.html"
+      ]
     },
     {
       "brand": "Nikon",
@@ -1161,11 +1175,18 @@
       "model": "Z6III",
       "year": 2024,
       "mp": 24.5,
-      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_396.html",
       "mount": "Nikon Z",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        138.5,
+        101.5,
+        35.9,
+        23.9,
+        "https://onlinemanual.nikonimglib.com/z6III/en/specifications_396.html"
+      ]
     },
     {
       "brand": "Nikon",
@@ -1205,11 +1226,18 @@
       "model": "Z50",
       "year": 2019,
       "mp": 20.9,
-      "source": "https://en.wikipedia.org/wiki/Nikon_Z-mount",
+      "source": "https://onlinemanual.nikonimglib.com/z50/en/90_technical_notes_08.html",
       "mount": "Nikon Z",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        126.5,
+        93.5,
+        23.5,
+        15.7,
+        "https://onlinemanual.nikonimglib.com/z50/en/90_technical_notes_08.html"
+      ]
     },
     {
       "brand": "Nikon",
