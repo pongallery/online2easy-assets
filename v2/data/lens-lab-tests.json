@@ -358,6 +358,37 @@
         "note": "โดยประมาณ • 15 mm • สองแถวแรกที่ระยะกว้าง",
         "full": -2.8
       }
+    },
+    "Fujifilm XF56mmF1.2 R WR": {
+      "bench": {
+        "method": "LensTip",
+        "crop": 0.13,
+        "sharp": "75.3 lp/mm กลางภาพ f/1.2 · X-T2",
+        "note": "RAW ไม่แก้ความบิดเบี้ยว • JPEG +0.16%",
+        "source": "https://www.lenstip.com/647.6-Lens_review-Fujifilm_Fujinon_XF_56_mm_f_1.2_R_WR_Distortion_and_field_of_view.html",
+        "res": "https://www.lenstip.com/647.4-Lens_review-Fujifilm_Fujinon_XF_56_mm_f_1.2_R_WR_Image_resolution.html"
+      }
+    },
+    "Fujifilm XF60mmF2.4 R Macro": {
+      "bench": {
+        "method": "LensTip",
+        "crop": 2.36,
+        "sharp": "58 lp/mm กลางภาพ f/2.4 · X-Pro1",
+        "note": "RAW ก่อนแก้ • JPEG +0.36%",
+        "source": "https://www.lenstip.com/352.6-Lens_review-Fujifilm_Fujinon_XF_60_mm_f_2.4_R_Macro_Distortion.html",
+        "res": "https://www.lenstip.com/352.4-Lens_review-Fujifilm_Fujinon_XF_60_mm_f_2.4_R_Macro_Image_resolution.html"
+      }
+    },
+    "Nikon NIKKOR Z 50mm f/1.4": {
+      "bench": {
+        "method": "LensTip",
+        "crop": -0.23,
+        "sharp": "55 lp/mm กลางภาพ f/2 · Nikon Z7",
+        "note": "ค่า FF ขึ้นกับระยะโฟกัส • 0.37 ม. −1.75% • อินฟินิตี −0.24%",
+        "source": "https://www.lenstip.com/677.6-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.4__Distortion_and_field_of_view.html",
+        "res": "https://www.lenstip.com/677.4-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.4__Image_resolution.html",
+        "full": -0.48
+      }
     }
   }
 }

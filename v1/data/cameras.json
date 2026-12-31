@@ -567,7 +567,14 @@
       "mount": "Canon RF",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        135.8,
+        98.3,
+        36,
+        24,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2019/09/dslr877_en.pdf"
+      ]
     },
     {
       "brand": "Canon",
@@ -578,7 +585,14 @@
       "mount": "Canon RF",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        138.5,
+        97.5,
+        36,
+        24,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2021/07/dslr894_en.pdf"
+      ]
     },
     {
       "brand": "Canon",
@@ -589,7 +603,14 @@
       "mount": "Canon RF",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        138.4,
+        97.5,
+        35.9,
+        23.9,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2021/10/dslr895_en.pdf"
+      ]
     },
     {
       "brand": "Canon",
@@ -600,7 +621,14 @@
       "mount": "Canon RF",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        138.4,
+        98.4,
+        36,
+        24,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2023/12/dslr905-en.pdf"
+      ]
     },
     {
       "brand": "Canon",
@@ -611,7 +639,14 @@
       "mount": "Canon RF",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        132,
+        90.4,
+        22.3,
+        14.8,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2023/06/dslr901_en.pdf"
+      ]
     },
     {
       "brand": "Canon",
@@ -622,7 +657,14 @@
       "mount": "Canon RF",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        122.5,
+        87.8,
+        22.3,
+        14.9,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2023/09/dslr902_en.pdf"
+      ]
     },
     {
       "brand": "Canon",
@@ -633,7 +675,14 @@
       "mount": "Canon RF",
       "sensor": "APS-C",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        116.3,
+        85.5,
+        22.3,
+        14.9,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2024/06/dslr906-en.pdf"
+      ]
     },
     {
       "brand": "Canon",
@@ -644,7 +693,14 @@
       "mount": "Canon RF",
       "sensor": "Full Frame",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        132.5,
+        86.1,
+        36,
+        24,
+        "https://global.canon/ja/c-museum/wp-content/uploads/2024/06/dslr907-en.pdf"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -680,7 +736,14 @@
       "year": 2019,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-Pro3",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        140.5,
+        82.8,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-pro3/specifications/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -740,7 +803,14 @@
       "year": 2021,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-E4",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        121.3,
+        72.9,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-e4/specifications/ ; rewritten summary of https://www.fujifilm-x.com/global/products/cameras/x-e4/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -752,7 +822,14 @@
       "year": 2025,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-E5",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        124.9,
+        72.9,
+        23.5,
+        15.7,
+        "https://www.fujifilm-x.com/global/products/cameras/x-e5/specifications/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -776,7 +853,14 @@
       "year": 2016,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-T2",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        132.5,
+        91.8,
+        23.6,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-t2/specifications/ ; rewritten summary of https://www.fujifilm-x.com/global/products/cameras/x-t2/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -788,7 +872,14 @@
       "year": 2018,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-T3",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        132.5,
+        92.8,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-t3/specifications/ ; rewritten summary of https://www.fujifilm-x.com/global/products/cameras/x-t3/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -800,7 +891,14 @@
       "year": 2020,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-T4",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        134.6,
+        92.8,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-t4/specifications/ ; rewritten summary of https://www.fujifilm-x.com/global/products/cameras/x-t4/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -812,7 +910,14 @@
       "year": 2022,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-T5",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        129.5,
+        91,
+        23.5,
+        15.7,
+        "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -836,7 +941,14 @@
       "year": 2019,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-T30",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        118.4,
+        82.8,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-t30/specifications/ ; rewritten summary of https://www.fujifilm-x.com/global/products/cameras/x-t30/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -848,7 +960,14 @@
       "year": 2021,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-T30_II",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        118.4,
+        82.8,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-t30-ii/specifications/ ; rewritten summary of https://www.fujifilm-x.com/global/products/cameras/x-t30-ii/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -860,7 +979,14 @@
       "year": 2024,
       "yearSource": "https://www.fujifilm.com/th/en/news/hq/11349",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        123.8,
+        84,
+        23.5,
+        15.7,
+        "https://www.fujifilm-x.com/global/products/cameras/x-t50/specifications/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -884,7 +1010,14 @@
       "year": 2022,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-H2",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        136.3,
+        92.9,
+        23.5,
+        15.7,
+        "https://www.fujifilm-x.com/global/products/cameras/x-h2/specifications/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -896,7 +1029,14 @@
       "year": 2022,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-H2S",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        136.3,
+        92.9,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-h2s/specifications/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -920,7 +1060,14 @@
       "year": 2023,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-S20",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        127.7,
+        85.1,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-s20/specifications/"
+      ]
     },
     {
       "brand": "Fujifilm",
@@ -944,7 +1091,14 @@
       "year": 2024,
       "yearSource": "https://en.wikipedia.org/wiki/Fujifilm_X-M5",
       "type": "Mirrorless",
-      "verification": "reference-linked"
+      "verification": "reference-linked",
+      "sizeMM": [
+        111.9,
+        66.6,
+        23.5,
+        15.6,
+        "https://www.fujifilm-x.com/global/products/cameras/x-m5/specifications/"
+      ]
     },
     {
       "brand": "Fujifilm",
