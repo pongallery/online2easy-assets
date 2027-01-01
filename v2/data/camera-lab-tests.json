@@ -234,15 +234,21 @@
     },
     "Canon EOS R5": {
       "lab": {
+        "overall": 95,
+        "color": 25.3,
+        "dr": 14.6,
         "iso": 3042
       },
-      "source": "https://www.dxomark.com/canon-eos-r5-sensor-review-a-high-water-mark/"
+      "source": "https://www.dxomark.com/Cameras/Canon/EOS-R5"
     },
     "Canon EOS R6": {
       "lab": {
+        "overall": 90,
+        "color": 24.2,
+        "dr": 14.3,
         "iso": 3394
       },
-      "source": "https://www.dxomark.com/canon-eos-r6-sensor-review-enthusiast-mirrorless/",
+      "source": "https://www.dxomark.com/Cameras/Canon/EOS-r6",
       "bench": {
         "source": "https://www.rtings.com/camera/reviews/canon/eos-r6",
         "method": "RTINGS v0.13.2",
@@ -369,9 +375,12 @@
     },
     "Nikon Z7": {
       "lab": {
+        "overall": 99,
+        "color": 26.3,
+        "dr": 14.6,
         "iso": 2668
       },
-      "source": "https://www.dxomark.com/nikon-z-7-sensor-review/"
+      "source": "https://www.dxomark.com/Cameras/Nikon/Z7"
     },
     "Nikon Z6II": {
       "bench": {
@@ -400,9 +409,12 @@
     },
     "Nikon Z6": {
       "lab": {
+        "overall": 95,
+        "color": 25.3,
+        "dr": 14.3,
         "iso": 3299
       },
-      "source": "https://www.dxomark.com/nikon-z-6-sensor-review-targeted-performance/",
+      "source": "https://dxomark.com/Cameras/Nikon/Z6",
       "bench": {
         "source": "https://www.rtings.com/camera/reviews/nikon/z-6",
         "method": "RTINGS v0.12.1",
@@ -455,9 +467,12 @@
     },
     "Sony A7 III": {
       "lab": {
+        "overall": 96,
+        "color": 25.1,
+        "dr": 14.7,
         "iso": 3722
       },
-      "source": "https://www.dxomark.com/sony-a7-iii-low-light-performer/",
+      "source": "https://www.dxomark.com/Cameras/Sony/A7III",
       "bench": {
         "source": "https://www.rtings.com/camera/reviews/sony/a7-iii",
         "method": "RTINGS v0.13.2",
@@ -534,6 +549,9 @@
     },
     "Sony A7 IV": {
       "lab": {
+        "overall": 97,
+        "color": 25.4,
+        "dr": 14.7,
         "iso": 3379
       },
       "source": "https://www.dxomark.com/sony-a7-iv-sensor-test/",
@@ -1222,6 +1240,168 @@
         ],
         "note": "เทียบเฉพาะจุดที่วัดด้วยเงื่อนไขเดียวกัน"
       }
+    },
+    "Sony A6300": {
+      "lab": {
+        "overall": 85,
+        "color": 24.4,
+        "dr": 13.7,
+        "iso": 1437
+      },
+      "source": "https://www.dxomark.com/Cameras/Sony/A6300"
+    },
+    "Sony A6500": {
+      "lab": {
+        "overall": 85,
+        "color": 24.5,
+        "dr": 13.7,
+        "iso": 1405
+      },
+      "source": "https://www.dxomark.com/Cameras/Sony/A6500"
+    },
+    "Sony A7R": {
+      "lab": {
+        "overall": 95,
+        "color": 25.6,
+        "dr": 14.1,
+        "iso": 2746
+      },
+      "source": "https://www.dxomark.com/Cameras/Sony/A7R"
+    },
+    "Sony A7": {
+      "lab": {
+        "overall": 90,
+        "color": 24.8,
+        "dr": 14.2,
+        "iso": 2248
+      },
+      "source": "https://dxomark.com/Cameras/Sony/A7"
+    },
+    "Sony A7S": {
+      "lab": {
+        "overall": 87,
+        "color": 23.9,
+        "dr": 13.2,
+        "iso": 3702
+      },
+      "source": "https://dxomark.com/Cameras/Sony/A7S"
+    },
+    "Sony A9": {
+      "lab": {
+        "overall": 92,
+        "color": 24.9,
+        "dr": 13.3,
+        "iso": 3517
+      },
+      "source": "https://dxomark.com/Cameras/Sony/a9"
+    },
+    "Sony A1": {
+      "lab": {
+        "overall": 98,
+        "color": 25.9,
+        "dr": 14.5,
+        "iso": 3163
+      },
+      "source": "https://www.dxomark.com/Cameras/Sony/A1"
+    },
+    "Sony A7R III": {
+      "lab": {
+        "overall": 100,
+        "color": 26,
+        "dr": 14.7,
+        "iso": 3523
+      },
+      "source": "https://www.dxomark.com/Cameras/Sony/A7R-III"
+    },
+    "Sony A7R IV": {
+      "lab": {
+        "overall": 99,
+        "color": 26,
+        "dr": 14.8,
+        "iso": 3344
+      },
+      "source": "https://dxomark.com/Cameras/Sony/A7R-IV"
+    },
+    "Nikon Z7II": {
+      "lab": {
+        "overall": 100,
+        "color": 26.3,
+        "dr": 14.7,
+        "iso": 2841
+      },
+      "source": "https://www.dxomark.com/Cameras/Nikon/Z7II"
+    },
+    "Canon EOS 40D": {
+      "lab": {
+        "overall": 64,
+        "color": 22.1,
+        "dr": 11.3,
+        "iso": 703
+      },
+      "source": "https://dxomark.com/Cameras/Canon/EOS%2040D"
+    },
+    "Canon EOS 1000D": {
+      "lab": {
+        "overall": 62,
+        "color": 22,
+        "dr": 10.9,
+        "iso": 719
+      },
+      "source": "https://dxomark.com/Cameras/Canon/EOS-1000D"
+    },
+    "Canon EOS 7D Mark II": {
+      "lab": {
+        "overall": 70,
+        "color": 22.4,
+        "dr": 11.8,
+        "iso": 1082
+      },
+      "source": "https://www.dxomark.com/Cameras/Canon/EOS%207D%20Mark%20II"
+    },
+    "Olympus OM-D E-M1": {
+      "lab": {
+        "overall": 73,
+        "color": 23,
+        "dr": 12.7,
+        "iso": 757
+      },
+      "source": "https://www.dxomark.com/Cameras/Olympus/OM-D-E-M1"
+    },
+    "Pentax K10D": {
+      "lab": {
+        "overall": 66,
+        "color": 22.7,
+        "dr": 11.6,
+        "iso": 522
+      },
+      "source": "https://www.dxomark.com/Cameras/Pentax/K10D"
+    },
+    "Olympus E-420": {
+      "lab": {
+        "overall": 56,
+        "color": 21.5,
+        "dr": 10.4,
+        "iso": 527
+      },
+      "source": "https://www.dxomark.com/Cameras/Olympus/E420"
+    },
+    "Olympus E-510": {
+      "lab": {
+        "overall": 52,
+        "color": 21.2,
+        "dr": 10,
+        "iso": 442
+      },
+      "source": "https://dxomark.com/Cameras/Olympus/E510"
+    },
+    "Olympus E-410": {
+      "lab": {
+        "overall": 51,
+        "color": 21.1,
+        "dr": 10,
+        "iso": 494
+      },
+      "source": "https://www.dxomark.com/Cameras/Olympus/E410"
     }
   }
 }

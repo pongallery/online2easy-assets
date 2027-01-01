@@ -443,6 +443,142 @@
     [
       "Canon EOS R5",
       "Canon EOS R6"
+    ],
+    [
+      "Sony A6000",
+      "Sony A6300"
+    ],
+    [
+      "Sony A6300",
+      "Sony A6400"
+    ],
+    [
+      "Sony A6300",
+      "Sony A6500"
+    ],
+    [
+      "Sony A6500",
+      "Sony A6600"
+    ],
+    [
+      "Sony A7",
+      "Sony A7 II"
+    ],
+    [
+      "Sony A7",
+      "Sony A7R"
+    ],
+    [
+      "Sony A7",
+      "Sony A7S"
+    ],
+    [
+      "Sony A7R II",
+      "Sony A7R III"
+    ],
+    [
+      "Sony A7R III",
+      "Sony A7R IV"
+    ],
+    [
+      "Sony A7R IV",
+      "Sony A7R V"
+    ],
+    [
+      "Sony A9",
+      "Sony A9 II"
+    ],
+    [
+      "Sony A1",
+      "Sony A9 II"
+    ],
+    [
+      "Olympus E-410",
+      "Olympus E-510"
+    ],
+    [
+      "Olympus E-1",
+      "Olympus E-420"
+    ],
+    [
+      "Olympus E-500",
+      "Olympus E-510"
+    ],
+    [
+      "Olympus E-420",
+      "Olympus OM-D E-M1"
+    ],
+    [
+      "Nikon Z7",
+      "Nikon Z7II"
+    ],
+    [
+      "Nikon Z7II",
+      "Nikon Z8"
+    ],
+    [
+      "Nikon Z6II",
+      "Nikon Z7II"
+    ],
+    [
+      "Canon EOS 600D",
+      "Canon EOS 700D"
+    ],
+    [
+      "Canon EOS 60D",
+      "Canon EOS 700D"
+    ],
+    [
+      "Canon EOS 700D",
+      "Canon EOS 70D"
+    ],
+    [
+      "Canon EOS 7D Mark II",
+      "Canon EOS 70D"
+    ],
+    [
+      "Canon EOS 600D",
+      "Canon EOS M50"
+    ],
+    [
+      "Canon EOS M50",
+      "Canon EOS R50"
+    ],
+    [
+      "Canon EOS RP",
+      "Canon EOS R8"
+    ],
+    [
+      "Canon EOS 600D",
+      "Olympus OM-D E-M10 Mark III"
+    ],
+    [
+      "Sony A6000",
+      "Olympus OM-D E-M10 Mark III"
+    ],
+    [
+      "Canon EOS M50",
+      "Sony A6000"
+    ],
+    [
+      "Nikon Z7II",
+      "Sony A7R IV"
+    ],
+    [
+      "Canon EOS R5",
+      "Sony A7R IV"
+    ],
+    [
+      "Canon EOS R50",
+      "Sony A6100"
+    ],
+    [
+      "Canon EOS R50",
+      "Fujifilm X-M5"
+    ],
+    [
+      "Canon EOS R8",
+      "Sony A7 III"
     ]
   ],
   "design": "B",
@@ -482,6 +618,26 @@
     [
       "Nikon NIKKOR Z 26mm f/2.8",
       "Nikon NIKKOR Z 28mm f/2.8"
+    ],
+    [
+      "Canon RF 85mm f/2.0 MACRO IS STM",
+      "Canon RF 100mm f/2.8 L IS USM MACRO"
+    ],
+    [
+      "Canon RF 24-105mm f/4 L IS USM",
+      "Canon RF 28-70mm f/2 L USM"
+    ],
+    [
+      "Canon RF 24-105mm f/4 L IS USM",
+      "Canon RF 24-70mm f/2.8 L IS USM"
+    ],
+    [
+      "Fujifilm XF27mmF2.8 R WR",
+      "Fujifilm XF30mmF2.8 R LM WR Macro"
+    ],
+    [
+      "Canon RF 10-20mm f/4 L IS STM",
+      "Canon RF 15-35mm f/2.8 L IS USM"
     ]
   ]
 }

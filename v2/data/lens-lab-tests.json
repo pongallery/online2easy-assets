@@ -444,6 +444,79 @@
         "crop": -8.41,
         "cropT": 2.71
       }
+    },
+    "Canon RF 85mm f/2.0 MACRO IS STM": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf/canon-rf-85mm-f-2-stm-is-macro-review-30mp/",
+        "note": "RAW ฟูลเฟรม",
+        "full": 1.1
+      }
+    },
+    "Canon RF 100mm f/2.8 L IS USM MACRO": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf/canon-rf-100mm-f-2-8-l-usm-is-macro/",
+        "note": "ฟูลเฟรม ค่าประมาณ",
+        "full": 0.3
+      }
+    },
+    "Fujifilm XF30mmF2.8 R LM WR Macro": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/fujifilm/fujinon-xf-30mm-f-2-8-r-lm-wr-macro-fujifilm-review/",
+        "note": "RAW APS-C ค่าประมาณ",
+        "crop": 1.7
+      }
+    },
+    "Canon RF 24-105mm f/4 L IS USM": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf-24-105mm-f-4-usm-l-is-review/",
+        "note": "ก่อนแก้ที่ 24 มม.",
+        "full": -3.3
+      }
+    },
+    "Canon RF 70-200mm f/2.8 L IS USM": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf/canon-rf-70-200mm-f-2-8-usm-l-is-review-30mp/",
+        "note": "ก่อนแก้ที่ 70 มม.",
+        "full": -1.2
+      }
+    },
+    "Canon RF 28-70mm f/2 L USM": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf-28-70mm-f-2-usm-l/",
+        "note": "ก่อนแก้ที่ 28 มม.",
+        "full": -2.8
+      }
+    },
+    "Fujifilm XF27mmF2.8 R WR": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/fujifilm/fujinon-xf-27mm-f-2-8-r-wr-fujifilm-review/",
+        "note": "RAW APS-C ก่อนแก้",
+        "crop": -2
+      }
+    },
+    "Fujifilm XF150-600mmF5.6-8 R LM OIS WR": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/fujifilm/fujinon-xf-150-600mm-f-5-6-8-r-lm-ois-wr/",
+        "note": "RAW ที่ 600 มม. เท่านั้น ผู้ทดสอบระบุว่า Imatest อาจวัดสูงเกินจริง",
+        "cropT": 0.8
+      }
+    },
+    "Canon RF 10-20mm f/4 L IS STM": {
+      "bench": {
+        "method": "OpticalLimits",
+        "source": "https://opticallimits.com/canon/canon-rf/canon-rf-10-20mm-f-4-l-is-stm-review/",
+        "note": "RAW ที่ 10 และ 20 มม. • ที่ 14 มม. วัดได้ −6.2%",
+        "full": -9.2,
+        "fullT": -1.7
+      }
     }
   }
 }
