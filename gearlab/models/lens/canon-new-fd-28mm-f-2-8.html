@@ -103,11 +103,12 @@ function zoom(r){return /\d\s*[-–]\s*\d/.test(r.focal||'')}
 function detail(r,i,sensor,tele,factor,ref,color){
  const key=sensor+(tele&&zoom(r)?'T':''),v=r[key],z=zoom(r),mm=(String(r.focal).match(/[0-9.]+/g)||[]),f=mm[z&&tele?mm.length-1:0]
  let other=Number.isFinite(r[(sensor==='full'?'crop':'full')+(z&&tele?'T':'')])
- return (Number.isFinite(v)?grid(v,color,factor,ref)+'<strong style="color:'+color+'">'+caption(v)+'</strong><small>'+esc(f||'-')+' mm · '+esc(r.method)+' '+esc(r.note||'')+' · ขยาย '+factor+'×</small>':missingGrid()+(other?'<p style="color:#707a84;font-size:14px">มีผลวัดในโหมด '+(sensor==='full'?'APS-C':'Full Frame')+'</p>':''))+projection(r)
+ return (Number.isFinite(v)?grid(v,color,factor,ref)+'<strong style="color:'+color+'">'+caption(v)+'</strong><small>'+esc(f||'-')+' mm · '+esc(r.method)+' '+esc(r.note||'')+' · ขยาย '+factor+'×</small>':missingGrid()+(other?'<p style="color:#707a84;font-size:14px">มีผลวัดในโหมด '+(sensor==='full'?'APS-C':'Full Frame')+'</p>':''))+(Number.isFinite(v)?projection(r):"")
 }
 
 const sensor=find('.sensor'),end=find('.focalend'),mag=find('.mag'),ref=find('.ref')
-if(!rows.some(r=>Number.isFinite(r.full))&&rows.some(r=>Number.isFinite(r.crop)))sensor.value='crop'
+if(!rows.some(r=>Number.isFinite(r.full)||Number.isFinite(r.crop))&&rows.some(r=>Number.isFinite(r.fullT)||Number.isFinite(r.cropT)))end.value='T'
+if(!rows.some(r=>Number.isFinite(r.full)||Number.isFinite(r.fullT))&&rows.some(r=>Number.isFinite(r.crop)||Number.isFinite(r.cropT)))sensor.value='crop'
 end.hidden=!rows.some(zoom)
 function render(){
  let tele=end.value==='T',key=sensor.value,scale=factorFor(rows.map(r=>r[key+(tele&&zoom(r)?'T':'')]),+mag.value)
